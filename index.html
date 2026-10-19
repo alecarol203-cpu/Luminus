@@ -780,7 +780,7 @@
   .step h3{ font-size: 1.1rem; }
   .step p{ color: var(--muted); margin-top: 10px; font-size: 0.95rem; line-height: 1.55; }
 
-  .faq-list{ max-width: 780px; margin: 0 auto; display:flex; flex-direction:column; gap: 12px; }
+  .faq-list{ max-width: 780px; margin: 0 auto; display:flex; flex-direction:column; gap: 10px; }
   .faq-list details{ background: var(--surface); border:1px solid var(--line); border-radius: 16px; padding: 0 22px; transition: border-color .3s; }
   .faq-list details[open]{ border-color: rgba(139,111,245,0.45); }
   .faq-list summary{ cursor:pointer; list-style:none; padding: 18px 0; font-weight: 800; font-size: 1rem; display:flex; justify-content:space-between; align-items:center; gap: 16px; }
@@ -795,32 +795,50 @@
   }
   .hero .sub.sub-strong{ max-width: 760px; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 700; color: var(--text); letter-spacing: 0.01em; }
 
-  /* ================= AVATAR EN LA PORTADA (v2026-10) ================= */
-  .hero-visual{
-    position: relative;
-    width: clamp(230px, 25vw, 340px);
-    margin: -20px auto 18px;
-    animation: logo-in 1.1s var(--ease) both;
+
+  /* ================= PORTADA: TÍTULO A LA IZQUIERDA + FORMULARIO (v2026-10-19) ================= */
+  .hero{ text-align: left; padding-top: 130px; padding-bottom: 90px; }
+  .hero-grid{ max-width: var(--maxw); margin: 0 auto; display:grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
+  .hero-copy h1{ margin: 0; max-width: 640px; font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
+  .hero-copy .sub{ margin: 24px 0 0; }
+  .hero-copy .hero-ctas{ justify-content: flex-start; }
+  .lead-form{
+    background: #fff; color: #23222b; border-radius: 22px; padding: clamp(24px, 3vw, 34px);
+    box-shadow: 0 30px 80px -20px rgba(139,111,245,0.55), 0 0 0 1px rgba(255,255,255,0.08);
+    display:flex; flex-direction:column; gap: 10px;
+    animation: rise 1s 0.35s var(--ease) both;
   }
-  .hero-visual::before{
-    content:''; position:absolute; left:50%; top:46%; width:118%; aspect-ratio:1;
-    transform: translate(-50%,-50%); border-radius:50%; z-index:-1; pointer-events:none;
-    background: radial-gradient(circle, rgba(139,111,245,0.42) 0%, rgba(79,195,247,0.14) 42%, transparent 68%);
-    filter: blur(8px);
+  .lead-form h2{ font-family:'Unbounded',sans-serif; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; color:#23222b; margin: 0; line-height: 1.2; }
+  .lead-form-sub{ color:#6b6a78; margin: -4px 0 8px; font-size: .98rem; }
+  .lead-form input, .lead-form select, .lead-form textarea{
+    width:100%; font: inherit; font-size: 1rem; color:#23222b; background:#fff;
+    border: 1px solid #e3e2ea; border-radius: 14px; padding: 13px 18px; outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
   }
-  #avatarCanvas{
-    display:block; width:100%; aspect-ratio: 560 / 540; height:auto;
-    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
-            mask-image: linear-gradient(to bottom, #000 70%, transparent 98%);
-  }
-  .hero-visual .hero-logo{
-    position:absolute; margin:0;
-    right: calc(100% + clamp(28px, 5vw, 80px));
-    top: calc(50% - 95px);
-  }
-  @media (max-width: 640px){
-    .hero-visual{ width: 220px; margin-top: -40px; }
-    .hero-visual .hero-logo{ width: 74px; height: 74px; top: auto; bottom: 28%; right: calc(100% + 4px); }
+  .lead-form textarea{ resize: vertical; min-height: 92px; }
+  .lead-form ::placeholder{ color:#8a8996; }
+  .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus{ border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,111,245,0.18); }
+  .lead-form .lf-invalid{ border-color:#e5484d; }
+  .lf-label{ font-weight: 700; font-size: .95rem; color:#23222b; margin-top: 4px; }
+  .lf-select{ position:relative; }
+  .lf-select select{ appearance:none; -webkit-appearance:none; padding-right: 46px; cursor:pointer; }
+  .lf-select::after{ content:''; position:absolute; right:20px; top:50%; width:9px; height:9px; border-right:2px solid #23222b; border-bottom:2px solid #23222b; transform: translateY(-70%) rotate(45deg); pointer-events:none; }
+  .lf-btn{ margin-top: 6px; width:100%; border:none; border-radius:100px; padding: 16px 24px; font-weight: 800; font-size: 1.05rem; color:#fff; background: var(--grad); background-size: 200% 200%; transition: transform .25s ease, box-shadow .25s ease, opacity .2s; }
+  .lf-btn:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(139,111,245,0.45); }
+  .lf-btn:disabled{ opacity:.65; transform:none; cursor: wait; }
+  .lf-status{ margin: 0; font-size: .92rem; min-height: 1.2em; color:#6b6a78; text-align:center; }
+  .lf-status.ok{ color:#1a7f4b; font-weight:700; }
+  .lf-status.err{ color:#c4282d; font-weight:700; }
+  .lf-honey{ position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0; }
+  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  @media (max-width: 900px){
+    .hero{ padding-top: 130px; text-align:center; }
+    .hero-grid{ grid-template-columns: 1fr; }
+    .hero-copy h1{ margin: 0 auto; }
+    .hero-copy .sub{ margin: 22px auto 0; }
+    .hero-copy .hero-ctas{ justify-content: center; }
+    .lead-form{ text-align:left; max-width: 560px; width: 100%; margin: 0 auto; }
+    .hero .scroll-cue{ display:none; }
   }
 
   /* cursor personalizado: punto blanco + aro que se agranda sobre los botones */
@@ -930,15 +948,47 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
     <circle cx="720" cy="560" r="5" fill="#d9a6e8"/>
   </svg>
 
-  <div class="hero-visual">
-    <canvas id="avatarCanvas" role="img" aria-label="Avatar de Alejandro que mira hacia el cursor"></canvas>
-  </div>
-  <span class="hero-tag">Diseño web profesional · Toda Argentina</span>
-  <h1>Tu página web profesional,<br><span class="grad-text">lista en menos de 48 horas.</span></h1>
-  <p class="sub sub-strong">Hosting, dominio y diseño web acorde a tu marca.</p>
-  <div class="hero-ctas">
-    <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a>
-    <a href="#trabajos" class="btn-secondary">Ver trabajos y precio</a>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="hero-tag">Diseño web profesional · Toda Argentina</span>
+      <h1>Tu página web profesional,<br><span class="grad-text">lista en menos de 48 horas.</span></h1>
+      <p class="sub sub-strong">Hosting, dominio y diseño web acorde a tu marca.</p>
+      <div class="hero-ctas">
+        <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a>
+        <a href="#trabajos" class="btn-secondary">Ver trabajos y precio</a>
+      </div>
+    </div>
+
+    <form class="lead-form" id="leadForm" action="https://formsubmit.co/luminusiaros@gmail.com" method="POST" novalidate>
+      <h2>Solicitá tu asesoramiento</h2>
+      <p class="lead-form-sub">Completá el formulario y te contactamos a la brevedad.</p>
+      <input type="hidden" name="_subject" value="Nueva consulta desde luminusia.com.ar">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="text" name="_honey" class="lf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="sr-only" for="lfNombre">Tu nombre</label>
+      <input id="lfNombre" type="text" name="Nombre" placeholder="Tu nombre" autocomplete="name" required>
+      <label class="sr-only" for="lfEmail">Tu email</label>
+      <input id="lfEmail" type="email" name="email" placeholder="Tu email" autocomplete="email" required>
+      <label class="sr-only" for="lfTel">Tu teléfono</label>
+      <input id="lfTel" type="tel" name="Teléfono" placeholder="Tu teléfono" autocomplete="tel" required>
+      <label class="lf-label" for="lfServicio">Servicio de interés</label>
+      <div class="lf-select">
+        <select id="lfServicio" name="Servicio de interés" required>
+          <option value="" selected disabled>---</option>
+          <option>Landing page ($150.000)</option>
+          <option>Página + Secciones ($250.000)</option>
+          <option>Revisión de CV + LinkedIn con IA</option>
+          <option>Diseños de marketing con IA</option>
+          <option>Agentes de IA</option>
+          <option>Otro</option>
+        </select>
+      </div>
+      <label class="lf-label" for="lfMensaje">Mensaje</label>
+      <textarea id="lfMensaje" name="Mensaje" rows="3" placeholder="Contanos sobre tu proyecto"></textarea>
+      <button type="submit" class="lf-btn">Enviar consulta <span aria-hidden="true">→</span></button>
+      <p class="lf-status" id="lfStatus" role="status" aria-live="polite"></p>
+    </form>
   </div>
   <div class="scroll-cue"><span>Descubrí más</span><span class="chev"></span></div>
 </section>
@@ -1441,95 +1491,28 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
 })();
 </script>
 
+
 <script>
-/* ===== Avatar de la portada: la cabeza sigue al cursor (fotogramas en canvas) ===== */
+/* ===== Formulario de la portada: envía la consulta a luminusiaros@gmail.com (FormSubmit) ===== */
 (function(){
-  "use strict";
-  var INFO = {"count": 64, "width": 560, "height": 540, "faceX": 280, "faceY": 185};
-  var BASE = 'public/frames/';
-  var N = INFO.count, STEP = 360 / N;
-  var hero = document.getElementById('inicio');
-  var canvas = document.getElementById('avatarCanvas');
-  if(!hero || !canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d');
-
-  function src(name){ return (window.FRAME_DATA && window.FRAME_DATA[name]) || (BASE + name); }
-
-  /* --- precarga --- */
-  var frames = [], ready = [], centro = new Image(), centroReady = false, dirty = true;
-  function load(img, name, done){
-    img.decoding = 'async';
-    img.onload = function(){ (img.decode ? img.decode() : Promise.resolve()).catch(function(){}).then(done); };
-    img.src = src(name);
-  }
-  load(centro, 'centro.webp', function(){ centroReady = true; dirty = true; });
-  for (var k = 0; k < N; k++) (function(k){
-    frames[k] = new Image();
-    load(frames[k], (k < 10 ? '0' : '') + k + '.webp', function(){ ready[k] = true; });
-  })(k);
-
-  /* --- tamaño del canvas --- */
-  var cw = 0, ch = 0, s = 1, dpr = 1;
-  function layout(){
-    var r = canvas.getBoundingClientRect();
-    cw = r.width; ch = r.height; s = cw / INFO.width;
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = Math.round(cw * dpr); canvas.height = Math.round(ch * dpr);
-    dirty = true;
-  }
-
-  /* --- puntero (mouse en toda la ventana, dedo sobre la portada) --- */
-  var hasPointer = false, mx = 0, my = 0;
-  window.addEventListener('mousemove', function(e){ mx = e.clientX; my = e.clientY; hasPointer = true; }, { passive: true });
-  document.addEventListener('mouseleave', function(){ hasPointer = false; });
-  window.addEventListener('blur', function(){ hasPointer = false; });
-  function touch(e){ var t = e.touches[0]; if(t){ mx = t.clientX; my = t.clientY; hasPointer = true; } }
-  hero.addEventListener('touchstart', touch, { passive: true });
-  hero.addEventListener('touchmove', touch, { passive: true });
-  hero.addEventListener('touchend', function(){ hasPointer = false; }, { passive: true });
-  hero.addEventListener('touchcancel', function(){ hasPointer = false; }, { passive: true });
-
-  /* --- bucle --- */
-  var cur = 0, wasCenter = true, shown = -2, last = performance.now(), visible = true;
-  function draw(idx){
-    var img = idx < 0 ? centro : frames[idx];
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.globalAlpha = 1;                    // un solo fotograma, nunca se mezclan
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, 0, 0, cw, ch);
-    shown = idx;
-  }
-  function tick(now){
-    var dt = Math.min(0.1, (now - last) / 1000); last = now;
-    if (visible){
-      var idx = -1;
-      if (hasPointer){
-        var r = canvas.getBoundingClientRect();
-        var fx = r.left + INFO.faceX * s, fy = r.top + INFO.faceY * s;
-        var dx = mx - fx, dy = my - fy, nearR = 120 * s;
-        if (dx * dx + dy * dy > nearR * nearR){
-          var target = (Math.atan2(dy, dx) * 180 / Math.PI + 360) % 360;
-          if (wasCenter) cur = target;                       // sin barrido al salir del centro
-          else {
-            var diff = ((target - cur + 540) % 360) - 180;   // camino más corto
-            cur = (cur + diff * (1 - Math.exp(-dt / 0.05)) + 360) % 360;
-          }
-          wasCenter = false;
-          idx = Math.round(cur / STEP) % N;
-          if (!ready[idx]) idx = (shown >= 0 && ready[shown]) ? shown : -1;
-        } else wasCenter = true;
-      } else wasCenter = true;
-      if ((idx !== shown || dirty) && (idx >= 0 || centroReady)){ draw(idx); dirty = false; }
-    }
-    requestAnimationFrame(tick);
-  }
-  layout();
-  window.addEventListener('resize', layout);
-  if ('ResizeObserver' in window) new ResizeObserver(layout).observe(canvas);
-  if ('IntersectionObserver' in window)
-    new IntersectionObserver(function(en){ visible = en[0].isIntersecting; if (visible) dirty = true; }).observe(hero);
-  requestAnimationFrame(tick);
+  var f = document.getElementById('leadForm'); if(!f) return;
+  var st = document.getElementById('lfStatus'), btn = f.querySelector('.lf-btn');
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = false;
+    f.querySelectorAll('[required]').forEach(function(el){
+      var ok = el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+      el.classList.toggle('lf-invalid', !ok); if(!ok) bad = true;
+    });
+    if (bad){ st.className = 'lf-status err'; st.textContent = 'Completá tus datos y elegí un servicio.'; return; }
+    btn.disabled = true; st.className = 'lf-status'; st.textContent = 'Enviando…';
+    fetch('https://formsubmit.co/ajax/luminusiaros@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+      .then(function(r){ return r.json().then(function(d){ if(!r.ok || d.success === 'false' || d.success === false) throw 0; }); })
+      .then(function(){ f.reset(); st.className = 'lf-status ok'; st.textContent = '¡Gracias! Recibimos tu consulta y te contactamos a la brevedad.'; })
+      .catch(function(){ st.className = 'lf-status err'; st.innerHTML = 'No se pudo enviar. Escribinos por <a href="https://wa.me/5493416514065" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.'; })
+      .then(function(){ btn.disabled = false; });
+  });
+  f.querySelectorAll('input,select,textarea').forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('lf-invalid'); }); el.addEventListener('change', function(){ el.classList.remove('lf-invalid'); }); });
 })();
 </script>
 
