@@ -863,6 +863,16 @@
   .price-group{ display:inline-flex; align-items:center; gap:12px; white-space:nowrap; }
   @media (max-width:420px){ .price-group .price-new{ font-size:2.1rem; } .price-final{ font-size:.8rem !important; padding:3px 9px !important; } }
   .price-final{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:.08em; color: var(--text); padding: 4px 12px; border-radius: 100px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); align-self:center; }
+
+  /* ---------- selector de idioma ES / EN ---------- */
+  .header-actions{ display:flex; align-items:center; gap: 14px; }
+  .lang-switch{ display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:100px; border:1px solid var(--line); background: rgba(255,255,255,0.05); }
+  .lang-switch .globe{ width:16px; height:16px; margin: 0 4px 0 6px; color: var(--muted); flex-shrink:0; }
+  .lang-switch button{ background:none; border:0; color: var(--muted); font: 700 .8rem/1 'Manrope',sans-serif; letter-spacing:.06em; padding: 7px 10px; border-radius:100px; cursor:pointer; transition: color .2s, background .2s; }
+  .lang-switch button:hover{ color: var(--text); }
+  .lang-switch button.active{ background: var(--grad); color:#0a0716; }
+  html[lang="en"] .price-old{ display:none; }
+  @media (max-width: 400px){ .lang-switch .globe{ display:none; } .lang-switch button{ padding:7px 8px; } .brand-text strong{ font-size:1.1rem; } .brand img{ height:46px; width:46px; } }
 </style>
 
 <!-- Meta Pixel Code -->
@@ -906,10 +916,17 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#faq">Preguntas</a>
     </nav>
+    <div class="header-actions">
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg>
+      <button type="button" data-lang="es" class="active" aria-pressed="true" title="Español">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
+    </div>
     <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="nav-cta" id="navCtaDesktop" target="_blank" rel="noopener">Quiero mi página web</a>
     <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
       <span></span><span></span><span></span>
     </button>
+    </div>
   </div>
 </header>
 
@@ -962,7 +979,8 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
     <form class="lead-form" id="leadForm" action="https://formsubmit.co/luminusiaros@gmail.com" method="POST" novalidate>
       <h2>Solicitá tu asesoramiento</h2>
       <p class="lead-form-sub">Completá el formulario y te contactamos a la brevedad.</p>
-      <input type="hidden" name="_subject" value="Nueva consulta desde luminusia.com.ar">
+      <input type="hidden" name="_subject" value="Nueva consulta desde luminusia.com.ar" data-en-value="Nueva consulta EN INGLÉS (cliente del exterior) desde luminusia.com.ar">
+      <input type="hidden" name="Idioma" value="Español" data-en-value="Inglés (cliente del exterior)">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
       <input type="text" name="_honey" class="lf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -1083,7 +1101,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
         <p class="tag">Ideal para negocios, emprendimientos y profesionales que quieren empezar a vender online.</p>
         <div class="price-row">
           <span class="price-old">$250.000</span>
-          <span class="price-group"><span class="price-new grad-text">$150.000</span> <span class="price-final">final</span></span>
+          <span class="price-group"><span class="price-new grad-text" data-en="$300">$150.000</span> <span class="price-final" data-en="USD">final</span></span>
         </div>
         <p class="price-label">Landing page</p>
         <ul class="feature-list">
@@ -1106,7 +1124,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
         <p class="tag">Para negocios que necesitan mostrar más: tu página principal más 2 secciones propias, cada una con su enlace en el menú.</p>
         <div class="price-row">
           <span class="price-old">$300.000</span>
-          <span class="price-group"><span class="price-new grad-text">$250.000</span> <span class="price-final">final</span></span>
+          <span class="price-group"><span class="price-new grad-text" data-en="$400">$250.000</span> <span class="price-final" data-en="USD">final</span></span>
         </div>
         <p class="price-label">Landing page + 2 secciones extra</p>
         <ul class="feature-list">
@@ -1496,6 +1514,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
 /* ===== Formulario de la portada: envía la consulta a luminusiaros@gmail.com (FormSubmit) ===== */
 (function(){
   var f = document.getElementById('leadForm'); if(!f) return;
+  function T(es, en){ return document.documentElement.lang === 'en' ? en : es; }
   var st = document.getElementById('lfStatus'), btn = f.querySelector('.lf-btn');
   f.addEventListener('submit', function(e){
     e.preventDefault();
@@ -1504,16 +1523,234 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
       var ok = el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
       el.classList.toggle('lf-invalid', !ok); if(!ok) bad = true;
     });
-    if (bad){ st.className = 'lf-status err'; st.textContent = 'Completá tus datos y elegí un servicio.'; return; }
-    btn.disabled = true; st.className = 'lf-status'; st.textContent = 'Enviando…';
+    if (bad){ st.className = 'lf-status err'; st.textContent = T('Completá tus datos y elegí un servicio.', 'Please fill in your details and choose a service.'); return; }
+    btn.disabled = true; st.className = 'lf-status'; st.textContent = T('Enviando…', 'Sending…');
     fetch('https://formsubmit.co/ajax/luminusiaros@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
       .then(function(r){ return r.json().then(function(d){ if(!r.ok || d.success === 'false' || d.success === false) throw 0; }); })
-      .then(function(){ f.reset(); st.className = 'lf-status ok'; st.textContent = '¡Gracias! Recibimos tu consulta y te contactamos a la brevedad.'; })
-      .catch(function(){ st.className = 'lf-status err'; st.innerHTML = 'No se pudo enviar. Escribinos por <a href="https://wa.me/5493416514065" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.'; })
+      .then(function(){ f.reset(); st.className = 'lf-status ok'; st.textContent = T('¡Gracias! Recibimos tu consulta y te contactamos a la brevedad.', 'Thank you! We received your inquiry and will get back to you shortly.'); })
+      .catch(function(){ st.className = 'lf-status err'; st.innerHTML = T('No se pudo enviar. Escribinos por ', 'We couldn\'t send it. Message us on ') + '<a href="https://wa.me/5493416514065" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.'; })
       .then(function(){ btn.disabled = false; });
   });
   f.querySelectorAll('input,select,textarea').forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('lf-invalid'); }); el.addEventListener('change', function(){ el.classList.remove('lf-invalid'); }); });
 })();
+</script>
+
+<script>
+/* ===== Traducción ES / EN (textos escritos a mano, precios en USD para clientes del exterior) =====
+   - Botones ES / EN arriba a la derecha. La elección queda guardada en el navegador.
+   - Link directo en inglés: https://www.luminusia.com.ar/?lang=en
+   - Para cambiar una traducción, editá el texto a la derecha en el diccionario EN. */
+(function(){
+  "use strict";
+  var WA_EN_1 = "Hi Alejandro! I saw Luminus' offer for a landing page website for USD 300 and I'd like to know how it would work for my business.";
+  var WA_EN_2 = "Hi Alejandro! I saw Luminus' offer for a landing page with an image gallery for USD 400 and I'd like to know how it would work for my business.";
+
+  var EN = {
+    /* header y menú */
+    "Agencia IA": "AI Agency",
+    "Trabajos": "Our work",
+    "Precio": "Pricing",
+    "Cómo trabajamos": "How we work",
+    "Preguntas": "FAQ",
+    "Quiero mi página web": "I want my website",
+    /* portada */
+    "Diseño web profesional · Toda Argentina": "Professional web design · US & worldwide",
+    "Tu página web profesional,": "Your professional website,",
+    "lista en menos de 48 horas.": "ready in under 48 hours.",
+    "Hosting, dominio y diseño web acorde a tu marca.": "Hosting, domain and a web design that fits your brand.",
+    "Ver trabajos y precio": "See our work & pricing",
+    "Descubrí más": "Discover more",
+    /* formulario */
+    "Solicitá tu asesoramiento": "Request a consultation",
+    "Completá el formulario y te contactamos a la brevedad.": "Fill out the form and we'll get back to you shortly.",
+    "Tu nombre": "Your name",
+    "Tu email": "Your email",
+    "Tu teléfono": "Your phone",
+    "Servicio de interés": "Service you're interested in",
+    "Landing page ($150.000)": "Landing page (USD 300)",
+    "Página + Secciones ($250.000)": "Landing page + Image gallery (USD 400)",
+    "Revisión de CV + LinkedIn con IA": "AI résumé + LinkedIn review",
+    "Diseños de marketing con IA": "AI marketing designs",
+    "Agentes de IA": "AI agents",
+    "Otro": "Other",
+    "Mensaje": "Message",
+    "Contanos sobre tu proyecto": "Tell us about your project",
+    "Enviar consulta": "Send inquiry",
+    /* cinta */
+    "Lista en menos de 48 hs": "Ready in under 48 hours",
+    "Dominio y hosting incluidos": "Domain & hosting included",
+    "Diseño a medida": "Custom design",
+    "Cambios a tu gusto": "Revisions until you love it",
+    "Toda Argentina": "100% remote",
+    /* problema */
+    "El problema real": "The real problem",
+    "¿Tenés un emprendimiento y no estás posicionado online?": "Do you have a business but no real online presence?",
+    "Cada día, alguien busca lo que vos vendés y encuentra a otro en su lugar. Sin una página propia, tu negocio no tiene dónde mostrarse, y el cliente sigue de largo hacia la competencia. Tenemos una propuesta pensada para que eso deje de pasar.": "Every day, someone searches for what you sell and finds someone else instead. Without your own website, your business has nowhere to show up, and customers move on to the competition. We have an offer designed to stop that from happening.",
+    /* trabajos */
+    "Trabajos reales": "Real projects",
+    "Páginas que ya están online": "Websites that are already live",
+    "Entrá y miralas funcionando. Así puede quedar la tuya.": "Visit them and see them in action. Yours could look like this.",
+    "Compra y venta de objetos · Rosario": "Home goods resale store · Rosario, Argentina",
+    "Lavandería y tintorería · Rosario": "Laundry & dry cleaning · Rosario, Argentina",
+    "Tienda online · Envíos a todo el país": "Online store · Nationwide shipping",
+    /* precios */
+    "Nuestra propuesta": "Our offer",
+    "Páginas web para tu negocio o emprendimiento": "Websites for your business",
+    "Sitio web a medida": "Custom website",
+    "Ideal para negocios, emprendimientos y profesionales que quieren empezar a vender online.": "Ideal for businesses, entrepreneurs and professionals who want to start selling online.",
+    "Lista en menos de 48 horas": "Ready in under 48 hours",
+    "Cambios a tu gusto hasta que quede como la imaginás": "Revisions until it looks exactly how you imagined",
+    "Registro de dominio incluido": "Domain registration included",
+    "Hosting incluido": "Hosting included",
+    "Diseño a medida de tu marca": "Custom design for your brand",
+    "Adaptada a celulares y computadoras": "Optimized for mobile and desktop",
+    "Botón directo a tu WhatsApp": "Direct WhatsApp button",
+    "¿Vas a necesitar hacer cambios más adelante?": "Need changes down the road?",
+    "Ofrecemos un plan de mantenimiento mensual por $30.000 para actualizar precios, imágenes y contenido. Si preferís manejarlo vos, te entregamos el sitio listo para promocionar tu marca desde el primer día.": "We offer an optional monthly maintenance plan to update prices, images and content. If you'd rather manage it yourself, we hand over the site ready to promote your brand from day one.",
+    "+2 secciones": "+ Gallery",
+    "Página + Secciones": "Landing + Gallery",
+    "Para negocios que necesitan mostrar más: tu página principal más 2 secciones propias, cada una con su enlace en el menú.": "For businesses that need to show more: your landing page plus an image gallery to showcase your products or work.",
+    "Landing page + 2 secciones extra": "Landing page + image gallery",
+    "2 secciones extra con su propio enlace en el menú": "Image gallery to showcase your products or projects",
+    "(por ejemplo: Catálogo y Nosotros)": "(ideal for catalogs, portfolios or past work)",
+    "Quiero la página + secciones": "I want the landing + gallery",
+    /* proceso */
+    "Tu web online en 3 pasos": "Your website live in 3 steps",
+    "Nos contás de tu negocio": "Tell us about your business",
+    "Por WhatsApp, en una charla corta: qué vendés, a quién le vendés y cómo te imaginás tu página.": "A short chat on WhatsApp: what you sell, who you sell to and how you picture your website.",
+    "En menos de 48 hs ves tu web": "See your website in under 48 hours",
+    "Te mostramos el diseño funcionando, con tu logo, tus colores, tus textos y tus fotos.": "We show you the working design, with your logo, colors, copy and photos.",
+    "Ajustamos y publicamos": "We fine-tune and launch",
+    "Hacemos los cambios que quieras hasta que te encante y la dejamos online con tu dominio.": "We make all the changes you want until you love it, then put it live on your own domain.",
+    /* testimonios */
+    "Clientes reales": "Real clients",
+    "Emprendimientos que ya dieron el salto": "Businesses that already made the leap",
+    "Verónica · Vero Vende, Rosario": "Verónica · Vero Vende, Rosario, Argentina",
+    "Cristian · Clemente Lavandería, Rosario": "Cristian · Clemente Lavandería, Rosario, Argentina",
+    "Alejandro · Jedis del Sur": "Alejandro · Jedis del Sur, Argentina",
+    "\"¡Muchas gracias Luminus! La página quedó hermosa, tal cual la imaginábamos. Ahora nuestros clientes ven todo el catálogo desde el celular y nos escriben directo por WhatsApp.\"": "\"Thank you so much, Luminus! The website turned out beautiful, exactly how we pictured it. Now our customers browse the whole catalog from their phones and message us directly on WhatsApp.\"",
+    "\"Súper agradecido con el trabajo. La web quedó clara y profesional, y ahora los clientes nos encuentran en internet y nos consultan sin vueltas.\"": "\"Really grateful for the work. The website is clear and professional, and now customers find us online and reach out right away.\"",
+    "\"Tenía un negocio de importaciones pero me hacía falta una web. Vi la oferta, me pareció bastante accesible, y gracias a eso ya estoy vendiendo en todo el país.\"": "\"I had an import business but I needed a website. I saw the offer, it was really affordable, and thanks to that I'm now selling nationwide.\"",
+    "Quiero una web como estas": "I want a website like these",
+    /* preguntas */
+    "Preguntas frecuentes": "Frequently asked questions",
+    "Lo que nos preguntan antes de empezar": "What clients ask before getting started",
+    "¿Cuánto tarda en estar lista?": "How long does it take?",
+    "Menos de 48 horas desde que nos pasás la información de tu negocio (textos, fotos y logo). Si no tenés todo listo, te ayudamos a armarlo.": "Less than 48 hours from the moment you send us your business info (copy, photos and logo). If you don't have everything ready, we'll help you put it together.",
+    "¿Puedo pedir cambios?": "Can I request changes?",
+    "Sí. Antes de publicarla ajustamos el diseño a tu gusto, hasta que quede como la imaginás.": "Yes. Before launch we adjust the design to your liking until it looks exactly how you imagined.",
+    "¿Qué incluye el precio?": "What's included in the price?",
+    "Diseño a medida de tu marca, registro de dominio, hosting, versión adaptada a celulares y botón directo a tu WhatsApp.": "Custom design for your brand, domain registration, hosting, a mobile-friendly version and a direct WhatsApp button.",
+    "¿El dominio se paga todos los años?": "Do I have to pay for the domain every year?",
+    "Sí, el dominio se renueva una vez por año. El primer año ya está incluido en el precio de tu página; a partir del segundo año, la renovación queda a cargo del cliente.": "Yes, domains renew once a year. The first year is included in the price of your website; from the second year on, the renewal is paid by the client.",
+    "¿Cómo se paga?": "How much does it cost?",
+    "La landing page cuesta $150.000 y la página con 2 secciones extra, $250.000.": "The landing page is USD 300, and the landing page with an image gallery is USD 400.",
+    "¿Trabajan con negocios de otras provincias?": "Do you work with clients in the US?",
+    "Sí, trabajamos con emprendimientos de toda Argentina. Todo el proceso es online y por WhatsApp.": "Yes. We work with businesses in the United States and around the world. The whole process is online, via WhatsApp or email.",
+    "¿Y si después quiero actualizar la web?": "What if I want to update the site later?",
+    "Podés hacerlo vos, o sumar el plan de mantenimiento mensual de $30.000 y nos encargamos de actualizar precios, fotos y contenido.": "You can do it yourself, or add our optional monthly maintenance plan and we'll take care of updating prices, photos and content.",
+    /* contacto */
+    "Hablemos": "Let's talk",
+    "Ubicación": "Location",
+    "Rosario, Santa Fe": "Rosario, Argentina",
+    "Horario de atención": "Business hours",
+    "Lunes a viernes, 8:30 a 17:00 hs": "Monday to Friday, 8:30 AM – 5:00 PM (Argentina time, GMT-3)",
+    "Empecemos tu página web": "Let's build your website",
+    "Contanos de tu negocio y en menos de 48 horas tenés tu página web lista.": "Tell us about your business and your website will be ready in under 48 hours.",
+    /* pie */
+    "Luminus Agencia IA · Rosario, Santa Fe · Páginas web para emprendimientos de toda Argentina": "Luminus AI Agency · Rosario, Argentina · Websites for businesses in the US and worldwide",
+    "¿Querés conseguir más entrevistas? Conocé nuestro servicio de": "Want to land more interviews? Check out our",
+    "CVs y LinkedIn con IA": "AI-powered résumé & LinkedIn service",
+    "Quiero mi web": "Get my website",
+    /* atributos (alt, aria-label, placeholder) */
+    "Abrir menú": "Open menu",
+    "Anterior": "Previous",
+    "Siguiente": "Next",
+    "Seguinos en Instagram": "Follow us on Instagram",
+    "Luminus Agencia IA": "Luminus AI Agency",
+    "Página web de Vero Vende": "Vero Vende website",
+    "Página web de Clemente Lavandería": "Clemente Lavandería website",
+    "Página web de Jedis del Sur": "Jedis del Sur website"
+  };
+
+  var META_EN = {
+    title: "Luminus — Your professional website, ready in 48 hours | US & worldwide",
+    description: "Professional websites for small businesses in the US and worldwide. Ready in under 48 hours, with domain and hosting included. Landing page USD 300 or landing page + image gallery USD 400."
+  };
+
+  function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
+
+  /* --- guardar el texto original en español una sola vez --- */
+  var textNodes = [];
+  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+    acceptNode: function(n){
+      var p = n.parentNode && n.parentNode.nodeName;
+      if (p === 'SCRIPT' || p === 'STYLE' || p === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+      if (n.parentNode.closest && n.parentNode.closest('[data-en]')) return NodeFilter.FILTER_REJECT;
+      return EN.hasOwnProperty(norm(n.nodeValue)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+    }
+  });
+  while (walker.nextNode()){
+    var n = walker.currentNode, v = n.nodeValue;
+    textNodes.push({ node: n, es: v, en: v.match(/^\s*/)[0] + EN[norm(v)] + v.match(/\s*$/)[0] });
+  }
+
+  var attrs = [];
+  ['placeholder', 'aria-label', 'alt'].forEach(function(a){
+    document.querySelectorAll('[' + a + ']').forEach(function(el){
+      var v = el.getAttribute(a);
+      if (EN.hasOwnProperty(norm(v))) attrs.push({ el: el, a: a, es: v, en: EN[norm(v)] });
+    });
+  });
+
+  var swaps = [];
+  document.querySelectorAll('[data-en]').forEach(function(el){ swaps.push({ el: el, es: el.innerHTML, en: el.getAttribute('data-en') }); });
+  var values = [];
+  document.querySelectorAll('[data-en-value]').forEach(function(el){ values.push({ el: el, es: el.value, en: el.getAttribute('data-en-value') }); });
+
+  var links = [];
+  document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
+    var href = a.getAttribute('href');
+    if (href.indexOf('text=') === -1) return;
+    var en = href.indexOf('%24250.000') !== -1 ? WA_EN_2 : WA_EN_1;
+    links.push({ el: a, es: href, en: 'https://wa.me/5493416514065?text=' + encodeURIComponent(en) });
+  });
+
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var META_ES = { title: document.title, description: metaDesc ? metaDesc.getAttribute('content') : '' };
+
+  function apply(lang){
+    var en = lang === 'en';
+    document.documentElement.lang = en ? 'en' : 'es';
+    textNodes.forEach(function(t){ t.node.nodeValue = en ? t.en : t.es; });
+    attrs.forEach(function(t){ t.el.setAttribute(t.a, en ? t.en : t.es); });
+    swaps.forEach(function(t){ t.el.innerHTML = en ? t.en : t.es; });
+    values.forEach(function(t){ t.el.value = en ? t.en : t.es; });
+    links.forEach(function(t){ t.el.setAttribute('href', en ? t.en : t.es); });
+    document.title = en ? META_EN.title : META_ES.title;
+    if (metaDesc) metaDesc.setAttribute('content', en ? META_EN.description : META_ES.description);
+    document.querySelectorAll('.lang-switch button').forEach(function(b){
+      var on = b.getAttribute('data-lang') === lang;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+    try{ localStorage.setItem('luminusLang', lang); }catch(e){}
+  }
+
+  document.querySelectorAll('.lang-switch button').forEach(function(b){
+    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
+  });
+
+  /* idioma inicial: ?lang=en en el link > elección guardada > español */
+  var start = 'es';
+  try{
+    var q = new URLSearchParams(location.search).get('lang');
+    if (q === 'en' || q === 'es') start = q;
+    else if (localStorage.getItem('luminusLang') === 'en') start = 'en';
+  }catch(e){}
+  if (start === 'en') apply('en');
+})();
+
 </script>
 
 </body>
