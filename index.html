@@ -143,6 +143,19 @@ body.is-contact .stage{transform:translateX(-14vw)}
 .fbox .more{margin-top:24px;font-size:14px;color:var(--muted)}
 .fbox .more a{text-decoration:underline}
 
+/* offer detail */
+.obox{display:flex;flex-wrap:wrap;width:min(900px,100%)}
+.ovis{position:relative;flex:0 0 320px;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:28px;overflow:hidden;border-right:1px solid var(--line)}
+.ovis .glow{position:absolute;inset:0}
+.ovis > *:not(.glow){position:relative}
+.otext{flex:1 1 380px;padding:36px 34px}
+.otext h3{margin:26px 0 10px;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--violet)}
+.otext .incl{grid-template-columns:1fr;margin-top:0}
+.note{margin:18px 0 0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.55;color:var(--muted)}
+.note strong{color:var(--text);font-weight:500}
+.plan{margin-top:14px;padding:18px;border-radius:10px;background:rgba(167,156,255,.08);border:1px solid rgba(167,156,255,.3);font-size:14px;line-height:1.55;color:var(--muted)}
+.plan b{display:block;margin-bottom:4px;font-size:20px;font-weight:400;color:var(--text)}
+@media (max-width:900px){.ovis{flex-basis:100%;min-height:180px;border-right:0;border-bottom:1px solid var(--line)}.otext{padding:24px 20px}}
 /* cursor */
 .cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;transform:translate(-100px,-100px)}
 .cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff}
@@ -243,7 +256,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
       <div class="scan"></div><span class="num">01</span>
     </div>
 
-    <div class="card" role="button" tabindex="-1" aria-label="Landing page" data-wa="1">
+    <div class="card" role="button" tabindex="-1" aria-label="Landing page" data-offer="1">
       <div class="glow" style="background:radial-gradient(circle at 70% 25%,rgba(167,156,255,.7),transparent 58%),radial-gradient(circle at 15% 95%,rgba(255,120,200,.35),transparent 55%)"></div>
       <div class="bar"><i></i><i></i><span data-en="offer 01">oferta 01</span></div>
       <div class="face">
@@ -255,7 +268,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
       <div class="scan"></div><span class="num">02</span>
     </div>
 
-    <div class="card" role="button" tabindex="-1" aria-label="Página + Secciones" data-wa="2">
+    <div class="card" role="button" tabindex="-1" aria-label="Página + Secciones" data-offer="2">
       <div class="glow" style="background:radial-gradient(circle at 70% 25%,rgba(90,150,255,.75),transparent 58%),radial-gradient(circle at 15% 95%,rgba(167,156,255,.4),transparent 55%)"></div>
       <div class="bar"><i></i><i></i><span data-en="offer 02">oferta 02</span></div>
       <div class="face">
@@ -345,7 +358,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
       <li data-en="Changes until you love it">Cambios hasta que quede a tu gusto</li>
       <li data-en="Mobile-ready, with a direct WhatsApp button">Adaptada a celulares, con botón directo a WhatsApp</li>
     </ul>
-    <div class="ctas"><a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a></div>
+    <div class="ctas"><a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a><button type="button" class="btn ghost" data-offer-open="1"><span data-en="What's included">Qué incluye</span> <span aria-hidden="true">+</span></button></div>
   </section>
 
   <section class="slide-info" aria-label="Página + Secciones">
@@ -357,7 +370,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
       <li data-en="Ready in under 48 hours">Lista en menos de 48 horas</li>
       <li data-en="Mobile-ready, with a direct WhatsApp button">Adaptada a celulares, con botón directo a WhatsApp</li>
     </ul>
-    <div class="ctas"><a class="btn solid wa2" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a></div>
+    <div class="ctas"><a class="btn solid wa2" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a><button type="button" class="btn ghost" data-offer-open="2"><span data-en="What's included">Qué incluye</span> <span aria-hidden="true">+</span></button></div>
   </section>
 
   <section class="slide-info" id="proceso" aria-label="Cómo trabajamos">
@@ -455,6 +468,66 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
   </div>
 </div>
 
+<!-- Detalle de las ofertas -->
+<div class="modal" id="oModal1" role="dialog" aria-modal="true" aria-label="Landing page">
+  <div class="box obox">
+    <button type="button" class="x" data-close aria-label="Cerrar">×</button>
+    <div class="ovis">
+      <div class="glow" style="background:radial-gradient(circle at 70% 25%,rgba(167,156,255,.7),transparent 58%),radial-gradient(circle at 15% 95%,rgba(255,120,200,.35),transparent 55%)"></div>
+      <span class="f-kicker"><span data-en="Landing page">Landing page</span></span>
+      <span class="f-big" style="font-size:56px" data-en="USD 300">$150.000</span>
+      <span class="price-old">$250.000</span>
+      <div class="chips"><span data-en="Design">Diseño</span><span>Hosting</span><span data-en="Domain">Dominio</span></div>
+      <span class="f-kicker" style="color:var(--text)" data-en="Paid for 1 year">Abonados por 1 año</span>
+    </div>
+    <div class="otext">
+      <p class="kicker" data-en="What's included">Qué incluye</p>
+      <h2 class="title" style="font-size:34px" data-en="Landing page">Landing page</h2>
+      <h3 data-en="INCLUDED IN THE PRICE">INCLUIDO EN EL PRECIO</h3>
+      <ul class="incl">
+        <li class="hl" data-en="Custom web design for your brand">Diseño web a medida de tu marca</li>
+        <li class="hl" data-en="Hosting paid for 1 year">Hosting abonado por 1 año</li>
+        <li class="hl" data-en="Domain (yourbusiness.com) paid for 1 year">Dominio (tunegocio.com.ar) abonado por 1 año</li>
+        <li class="hl" data-en="A full page with your services, photos, location and contact">Una página completa con tus servicios, fotos, ubicación y contacto</li>
+        <li data-en="Mobile-ready, with a direct WhatsApp button">Adaptada a celulares, con botón directo a WhatsApp</li>
+        <li data-en="Ready in under 48 hours, with changes until you love it">Lista en menos de 48 horas, con cambios hasta que quede a tu gusto</li>
+      </ul>
+      <p class="note" data-en-html="<strong>From the second year on</strong>, the domain renewal is paid by the client."><strong>A partir del segundo año</strong>, la renovación del dominio queda a cargo del cliente.</p>
+      <div class="plan" data-en-html="<b>Optional monthly plan</b>For whenever you need changes or updates on your website: it includes <strong>2 updates per week</strong> (prices, photos, text and content). It's optional: you can add it whenever you want."><b>Plan mensual opcional · $45.000</b>Para cuando necesites modificaciones o actualizaciones en tu página: incluye <strong>2 actualizaciones por semana</strong> (precios, fotos, textos y contenido). Es opcional: podés sumarlo cuando quieras. Valor actual, con actualización trimestral.</div>
+      <div class="ctas"><a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</div>
+<div class="modal" id="oModal2" role="dialog" aria-modal="true" aria-label="Página + Secciones">
+  <div class="box obox">
+    <button type="button" class="x" data-close aria-label="Cerrar">×</button>
+    <div class="ovis">
+      <div class="glow" style="background:radial-gradient(circle at 70% 25%,rgba(90,150,255,.75),transparent 58%),radial-gradient(circle at 15% 95%,rgba(167,156,255,.4),transparent 55%)"></div>
+      <span class="f-kicker"><span data-en="Landing page + image gallery">Página + Secciones</span></span>
+      <span class="f-big" style="font-size:56px" data-en="USD 400">$250.000</span>
+      <span class="price-old">$300.000</span>
+      <div class="chips"><span data-en="Design">Diseño</span><span>Hosting</span><span data-en="Domain">Dominio</span></div>
+      <span class="f-kicker" style="color:var(--text)" data-en="Paid for 1 year">Abonados por 1 año</span>
+    </div>
+    <div class="otext">
+      <p class="kicker" data-en="What's included">Qué incluye</p>
+      <h2 class="title" style="font-size:34px" data-en="Landing page + image gallery">Página + Secciones</h2>
+      <h3 data-en="INCLUDED IN THE PRICE">INCLUIDO EN EL PRECIO</h3>
+      <ul class="incl">
+        <li class="hl" data-en="Custom web design for your brand">Diseño web a medida de tu marca</li>
+        <li class="hl" data-en="Hosting paid for 1 year">Hosting abonado por 1 año</li>
+        <li class="hl" data-en="Domain (yourbusiness.com) paid for 1 year">Dominio (tunegocio.com.ar) abonado por 1 año</li>
+        <li class="hl" data-en="Everything in the landing page + an image gallery">Todo lo de la landing page + 2 secciones extra con su enlace en el menú (por ejemplo Catálogo y Nosotros)</li>
+        <li data-en="Mobile-ready, with a direct WhatsApp button">Adaptada a celulares, con botón directo a WhatsApp</li>
+        <li data-en="Ready in under 48 hours, with changes until you love it">Lista en menos de 48 horas, con cambios hasta que quede a tu gusto</li>
+      </ul>
+      <p class="note" data-en-html="<strong>From the second year on</strong>, the domain renewal is paid by the client."><strong>A partir del segundo año</strong>, la renovación del dominio queda a cargo del cliente.</p>
+      <div class="plan" data-en-html="<b>Optional monthly plan</b>For whenever you need changes or updates on your website: it includes <strong>2 updates per week</strong> (prices, photos, text and content). It's optional: you can add it whenever you want."><b>Plan mensual opcional · $45.000</b>Para cuando necesites modificaciones o actualizaciones en tu página: incluye <strong>2 actualizaciones por semana</strong> (precios, fotos, textos y contenido). Es opcional: podés sumarlo cuando quieras. Valor actual, con actualización trimestral.</div>
+      <div class="ctas"><a class="btn solid wa2" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a></div>
+    </div>
+  </div>
+</div>
+
 <!-- Preguntas frecuentes -->
 <div class="modal" id="fModal" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
   <div class="box fbox">
@@ -466,7 +539,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
     <details><summary data-en="Do I pay for the domain every year?">¿El dominio se paga todos los años?</summary><p data-en="Yes, the domain renews once a year. The first year is already included in the price of your website; from the second year on, the renewal is paid by the client.">Sí, el dominio se renueva una vez por año. El primer año ya está incluido en el precio de tu página; a partir del segundo año, la renovación queda a cargo del cliente.</p></details>
     <details><summary data-en="How much does it cost?">¿Cuánto cuesta?</summary><p data-en="The landing page costs USD 300 and the landing page with an image gallery is USD 400.">La landing page cuesta $150.000 y la página con 2 secciones extra, $250.000. Son precios finales.</p></details>
     <details><summary data-en="Do you work with businesses outside Argentina?">¿Trabajan con negocios de otras provincias?</summary><p data-en="Yes. The whole process is online and over WhatsApp, so we work with businesses anywhere.">Sí, trabajamos con emprendimientos de toda Argentina. Todo el proceso es online y por WhatsApp.</p></details>
-    <details><summary data-en="What if I want to update the website later?">¿Y si después quiero actualizar la web?</summary><p data-en="You can do it yourself, or add our monthly maintenance plan and we take care of updating prices, photos and content.">Podés hacerlo vos, o sumar el plan de mantenimiento mensual de $30.000 y nos encargamos de actualizar precios, fotos y contenido.</p></details>
+    <details><summary data-en="What if I want to update the website later?">¿Y si después quiero actualizar la web?</summary><p data-en="You can do it yourself, or add our optional monthly plan, which includes 2 updates per week to prices, photos and content.">Podés hacerlo vos, o sumar el plan mensual opcional de $45.000 (valor actual, se actualiza cada 3 meses), que incluye 2 actualizaciones por semana de precios, fotos y contenido.</p></details>
     <p class="more"><span data-en="We also offer AI-optimized CVs:">También optimizamos CVs con IA:</span> <a href="cvs.html" data-en="see the service">ver el servicio</a> · <a href="https://www.instagram.com/luminus_ia" target="_blank" rel="noopener">Instagram @luminus_ia</a></p>
   </div>
 </div>
@@ -566,6 +639,7 @@ cards.forEach(function(c, i){
     if (moved) return;
     if (i !== active){ go(i); return; }
     if (c.dataset.video !== undefined) openVideo(+c.dataset.video);
+    else if (c.dataset.offer) openOffer(c.dataset.offer);
     else if (c.dataset.wa) { var a = $('.wa' + c.dataset.wa); if (a) a.click(); }
   });
   c.addEventListener('pointerenter', function(){ hoverCard = i; ringState(); });
@@ -581,7 +655,7 @@ function moveCursor(e){ if (!fine) return; mx = e.clientX; my = e.clientY; dot.s
 function ringState(){
   var on = hoverCard >= 0; ring.classList.toggle('big', on);
   var c = cards[hoverCard];
-  ring.textContent = !on ? '' : hoverCard !== active ? (lang === 'en' ? 'VIEW' : 'VER') : (c.dataset.video !== undefined ? 'PLAY' : (c.dataset.wa ? 'WHATSAPP' : ''));
+  ring.textContent = !on ? '' : hoverCard !== active ? (lang === 'en' ? 'VIEW' : 'VER') : (c.dataset.video !== undefined ? 'PLAY' : c.dataset.offer ? (lang === 'en' ? 'DETAILS' : 'DETALLE') : (c.dataset.wa ? 'WHATSAPP' : ''));
 }
 
 /* ---------- videos en las tarjetas ---------- */
@@ -609,6 +683,8 @@ function openVideo(k){
   var p = vPlayer.play(); if (p && p.catch) p.catch(function(){});
 }
 $$('[data-video-open]').forEach(function(b){ b.addEventListener('click', function(){ openVideo(+b.dataset.videoOpen); }); });
+function openOffer(n){ $('#oModal' + n).classList.add('open'); }
+$$('[data-offer-open]').forEach(function(b){ b.addEventListener('click', function(){ openOffer(b.dataset.offerOpen); }); });
 $('#faqBtn').addEventListener('click', function(){ $('#fModal').classList.add('open'); });
 function closeModals(){ $$('.modal').forEach(function(m){ m.classList.remove('open'); }); vPlayer.pause(); }
 $$('.modal').forEach(function(m){ m.addEventListener('click', function(e){ if (e.target === m || e.target.closest('[data-close]')) closeModals(); }); });
