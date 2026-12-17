@@ -37,19 +37,20 @@ button{font:inherit;color:inherit}
 .lang button.on{color:#fff}
 
 /* stage */
-.stage{position:absolute;inset:0;perspective:1400px;perspective-origin:66% 47%;z-index:2}
-.ring{position:absolute;left:66%;top:47%;transform-style:preserve-3d}
-.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b0b12;cursor:pointer;will-change:transform,opacity;text-align:left;transition:border-color .4s}
+.stage{position:absolute;inset:0;perspective:1400px;perspective-origin:50% var(--ring-top,36%);z-index:2;transition:opacity .5s}
+.ring{position:absolute;left:50%;top:var(--ring-top,36%);transform-style:preserve-3d}
+.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#0b0b12;cursor:pointer;will-change:transform,opacity;text-align:left;transition:border-color .4s}
 .card.is-active{border-color:rgba(236,235,244,.45)}
 .card .glow{position:absolute;inset:0;opacity:.9}
 .card .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
 .card .bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(5,5,7,.45);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
 .card .bar i{width:7px;height:7px;border-radius:50%;background:#3a3a4a}
 .card .bar span{margin-left:8px}
-.card .face{position:absolute;inset:34px 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px;z-index:1}
+.card .face{position:absolute;inset:34px 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:22px 26px;z-index:1}
 .card .num{position:absolute;right:20px;bottom:18px;z-index:3;font-family:var(--mono);font-size:34px;color:rgba(236,235,244,.42)}
-.card video,.card .poster{position:absolute;inset:34px 0 0;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:top}
-.card .shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(5,5,7,.95),transparent);z-index:1}
+.phone{position:absolute;right:8%;top:calc(34px + 7%);bottom:7%;aspect-ratio:9 / 19.5;border-radius:14px;overflow:hidden;border:1px solid rgba(236,235,244,.3);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.6);z-index:2}
+.phone video,.phone .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.card .face.left{right:auto;width:58%}
 .f-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
 .f-big{font-size:clamp(34px,3.4vw,52px);font-weight:300;letter-spacing:-.03em;line-height:1}
 .f-name{font-size:24px;font-weight:400;line-height:1.1;max-width:75%}
@@ -57,40 +58,48 @@ button{font:inherit;color:inherit}
 .f-play b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(236,235,244,.6);font-size:10px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips span{padding:6px 10px;border:1px solid rgba(236,235,244,.25);border-radius:999px;font-size:12px;color:var(--text);background:rgba(5,5,7,.35)}
-.steps-face{display:flex;flex-direction:column;gap:18px;margin-bottom:auto;margin-top:20px}
+.steps-face{display:flex;flex-direction:column;gap:14px;margin-bottom:auto;margin-top:8px}
 .steps-face div{display:flex;gap:14px;align-items:baseline;font-size:17px;line-height:1.3}
 .steps-face b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--violet)}
-.logo-face{position:absolute;inset:34px 0 0;display:grid;place-items:center}
-.logo-face img{width:56%;max-width:220px;border-radius:50%;box-shadow:0 0 80px rgba(167,156,255,.45)}
-.contact-face{display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.4;margin-bottom:auto;margin-top:16px}
+.logo-face{position:absolute;inset:34px 0 0}
+.logo-face img{position:absolute;top:50%;right:10%;height:70%;width:auto;aspect-ratio:1 / 1;transform:translateY(-50%);border-radius:50%;box-shadow:0 0 80px rgba(167,156,255,.45)}
+.card[data-video] .num{bottom:auto;top:46px;right:auto;left:26px;font-size:22px}
+.contact-face{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;font-size:14px;line-height:1.4;margin-bottom:auto;margin-top:6px}
 .contact-face small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim);margin-bottom:2px}
 
 /* info panel */
-.info{position:absolute;left:48px;top:50%;width:min(540px,40vw);height:0;z-index:10}
-.slide-info{position:absolute;left:0;top:0;width:100%;transform:translateY(-46%);opacity:0;visibility:hidden;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;pointer-events:none}
-.slide-info.is-active{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .6s ease .1s,transform .8s cubic-bezier(.2,.7,.2,1) .05s,visibility 0s;pointer-events:auto}
+.info{position:absolute;left:40px;bottom:40px;width:min(1000px,calc(100vw - 420px));height:0;z-index:10}
+.slide-info{position:absolute;left:0;bottom:0;width:100%;transform:translateY(24px);opacity:0;visibility:hidden;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;pointer-events:none}
+.slide-info.is-active{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .1s,transform .8s cubic-bezier(.2,.7,.2,1) .05s,visibility 0s;pointer-events:auto}
 .kicker{margin:0 0 16px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
-.title{margin:0;font-weight:300;font-size:clamp(36px,4.4vw,66px);line-height:1.02;letter-spacing:-.03em}
-.desc{margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
+.title{margin:0;font-weight:300;font-size:clamp(36px,4.4vw,68px);line-height:1;letter-spacing:-.03em}
+.desc{margin:16px 0 0;max-width:600px;font-size:17px;line-height:1.55;color:var(--muted)}
 .desc strong{color:var(--text);font-weight:500}
 .price-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
 .price-old{color:var(--dim);text-decoration:line-through;font-size:18px}
 .price-tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted)}
-.incl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px;font-size:15px;color:var(--muted)}
+.incl{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 28px;max-width:720px;font-size:15px;color:var(--muted)}
 .incl li{display:flex;gap:10px}
 .incl li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--violet)}
 .incl li.hl{color:var(--text)}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;border:1px solid var(--text);border-radius:999px;background:transparent;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
 .btn:hover{background:var(--text);color:var(--bg)}
 .btn.solid{background:var(--text);color:var(--bg)}
 .btn.solid:hover{background:transparent;color:var(--text)}
 .btn.ghost{border-color:rgba(236,235,244,.3)}
-.quote{margin:18px 0 0;padding-left:16px;border-left:1px solid var(--violet);font-size:16px;line-height:1.6;color:var(--muted)}
+.quote{margin:16px 0 0;max-width:640px;padding-left:16px;border-left:1px solid var(--violet);font-size:16px;line-height:1.6;color:var(--muted)}
 .quote cite{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
 
+/* form panel */
+.fpanel{position:absolute;right:40px;top:104px;z-index:11;width:min(420px,calc(100vw - 80px));max-height:calc(100% - 200px);overflow:auto;padding:28px;border:1px solid rgba(236,235,244,.16);border-radius:10px;background:rgba(10,10,16,.78);backdrop-filter:blur(14px);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .5s,transform .6s,visibility 0s .5s;touch-action:pan-y}
+body.is-contact .fpanel{opacity:1;visibility:visible;transform:none;transition:opacity .6s .15s,transform .7s .1s,visibility 0s}
+body.is-contact .stage{transform:translateX(-14vw)}
+.fpanel h3{margin:0;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:.18em;color:var(--violet)}
+.fpanel .m-only{display:none}
+.fpanel .m-only.contact-lines{flex-direction:column;gap:4px}
 /* form */
-.lead{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:24px}
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:18px}
 .lead label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .lead .full{grid-column:1 / -1}
 .lead input,.lead select,.lead textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(236,235,244,.25);border-radius:0;padding:8px 0;color:var(--text);font:16px var(--sans);outline:none;transition:border-color .3s}
@@ -151,19 +160,20 @@ html[lang="en"] .price-old{display:none}
   .brand{font-size:13px}.brand img{width:32px;height:32px}
   .nav{order:3;width:100%;justify-content:space-between;margin:0 -10px}
   .nav button{font-size:10.5px;padding:0 6px;letter-spacing:.08em}
-  .card .f-name{font-size:17px}
+  .card .f-name{font-size:18px}
   .card .f-play{display:none}
+  .card .face.left{width:56%}
   .card .num{font-size:22px;right:14px;bottom:12px}
   .card .face{padding:16px;gap:8px}
   .f-big{font-size:30px}
   .chips span{font-size:11px;padding:4px 8px}
   .card .f-kicker{font-size:10px}
   .steps-face div{font-size:14px}
-  .contact-face{font-size:12px}
+  .contact-face{font-size:11px;gap:8px 12px}
   .stage{perspective-origin:50% var(--ring-top,33%)}
   .ring{left:50%;top:var(--ring-top,33%)}
-  .info{left:0;right:0;top:auto;bottom:0;width:auto;height:auto;min-height:0}
-  .slide-info{top:auto;bottom:0;transform:translateY(16px);max-height:var(--info-max,58vh);overflow:auto;padding:26px 20px 88px;background:linear-gradient(to top,rgba(5,5,7,1) 70%,rgba(5,5,7,0));touch-action:pan-y}
+  .info{left:0;right:0;bottom:0;width:auto}
+  .slide-info{transform:translateY(16px);max-height:var(--info-max,58vh);overflow:auto;padding:26px 20px 88px;background:linear-gradient(to top,rgba(5,5,7,1) 70%,rgba(5,5,7,0));touch-action:pan-y}
   .slide-info.is-active{transform:none}
   .kicker{font-size:11px;margin-bottom:10px}
   .title{font-size:clamp(26px,7.4vw,38px)}
@@ -176,7 +186,11 @@ html[lang="en"] .price-old{display:none}
   .hint{display:none}
   .track{width:80px}
   body.is-contact .stage{opacity:0;pointer-events:none}
-  body.is-contact .slide-info.is-active{max-height:calc(100svh - 110px)}
+  body.is-contact .info{display:none}
+  .fpanel{left:12px;right:12px;width:auto;top:var(--top-h,100px);bottom:80px;max-height:none;padding:22px 18px}
+  .fpanel .m-only{display:block}
+  .fpanel .m-only.contact-lines{display:flex}
+  .incl{grid-template-columns:1fr}
   .lead{grid-template-columns:1fr}
   .fbox{padding:32px 22px}
   .vbox .vtext{padding:24px 20px}
@@ -224,7 +238,8 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
     <div class="card" role="button" tabindex="-1" aria-label="Luminus">
       <div class="glow" style="background:radial-gradient(circle at 50% 40%,rgba(167,156,255,.6),transparent 60%),radial-gradient(circle at 20% 95%,rgba(70,120,255,.4),transparent 55%)"></div>
       <div class="bar"><i></i><i></i><span>luminusia.com.ar</span></div>
-      <div class="logo-face"><img src="assets/logo-badge.png?v=20261217" alt="" width="220" height="220"></div>
+      <div class="logo-face"><img src="assets/logo-badge.png?v=20261217" alt="" width="620" height="620"></div>
+      <div class="face"><span class="f-name">Luminus</span></div>
       <div class="scan"></div><span class="num">01</span>
     </div>
 
@@ -266,29 +281,26 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
     </div>
 
     <div class="card" role="button" tabindex="-1" aria-label="Vero Vende" data-video="0">
-      <img class="poster" src="poster-verovende.jpg?v=20261217" alt="" loading="lazy">
-      <video muted loop playsinline preload="none" poster="poster-verovende.jpg?v=20261217" data-src="testimonio-verovende.mp4?v=20260927"></video>
+      <div class="glow" style="background:radial-gradient(circle at 75% 35%,rgba(255,170,120,.45),transparent 58%),radial-gradient(circle at 15% 95%,rgba(167,156,255,.4),transparent 55%)"></div>
       <div class="bar"><i></i><i></i><span>verovende.com.ar</span></div>
-      <div class="shade"></div>
-      <div class="face"><span class="f-kicker">Rosario</span><span class="f-name">Vero Vende</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
+      <div class="phone"><img class="poster" src="poster-verovende.jpg?v=20261217" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="poster-verovende.jpg?v=20261217" data-src="testimonio-verovende.mp4?v=20260927"></video></div>
+      <div class="face left"><span class="f-kicker">Rosario</span><span class="f-name">Vero Vende</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
       <span class="num">05</span>
     </div>
 
     <div class="card" role="button" tabindex="-1" aria-label="Clemente Lavandería" data-video="1">
-      <img class="poster" src="poster-clemente.jpg?v=20261217" alt="" loading="lazy">
-      <video muted loop playsinline preload="none" poster="poster-clemente.jpg?v=20261217" data-src="testimonio-clemente.mp4?v=20260927"></video>
+      <div class="glow" style="background:radial-gradient(circle at 75% 35%,rgba(110,190,255,.5),transparent 58%),radial-gradient(circle at 15% 95%,rgba(120,90,255,.4),transparent 55%)"></div>
       <div class="bar"><i></i><i></i><span>clementelavanderia.com.ar</span></div>
-      <div class="shade"></div>
-      <div class="face"><span class="f-kicker">Rosario</span><span class="f-name">Clemente Lavandería</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
+      <div class="phone"><img class="poster" src="poster-clemente.jpg?v=20261217" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="poster-clemente.jpg?v=20261217" data-src="testimonio-clemente.mp4?v=20260927"></video></div>
+      <div class="face left"><span class="f-kicker">Rosario</span><span class="f-name">Clemente Lavandería</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
       <span class="num">06</span>
     </div>
 
     <div class="card" role="button" tabindex="-1" aria-label="Jedis del Sur" data-video="2">
-      <img class="poster" src="assets/poster1.jpg?v=20261217" alt="" loading="lazy">
-      <video muted loop playsinline preload="none" poster="assets/poster1.jpg?v=20261217" data-src="assets/testimonio1.mp4?v=20260919"></video>
+      <div class="glow" style="background:radial-gradient(circle at 75% 35%,rgba(210,120,255,.5),transparent 58%),radial-gradient(circle at 15% 95%,rgba(60,170,255,.4),transparent 55%)"></div>
       <div class="bar"><i></i><i></i><span>jedisdelsur.com.ar</span></div>
-      <div class="shade"></div>
-      <div class="face"><span class="f-kicker" data-en="Nationwide">Todo el país</span><span class="f-name">Jedis del Sur</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
+      <div class="phone"><img class="poster" src="assets/poster1.jpg?v=20261217" alt="" loading="lazy"><video muted loop playsinline preload="none" poster="assets/poster1.jpg?v=20261217" data-src="assets/testimonio1.mp4?v=20260919"></video></div>
+      <div class="face left"><span class="f-kicker" data-en="Nationwide">Todo el país</span><span class="f-name">Jedis del Sur</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
       <span class="num">07</span>
     </div>
 
@@ -363,7 +375,6 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
   <section class="slide-info" id="trabajos" aria-label="Vero Vende">
     <p class="kicker" data-en="Our work 01 · Rosario">Trabajos 01 · Rosario</p>
     <h2 class="title">Vero Vende</h2>
-    <p class="desc" data-en="Buying and selling of objects with history: tableware, furniture and decor, with a gallery for each section.">Compra y venta de objetos con historia: vajilla, muebles y decoración, con galerías por sección.</p>
     <blockquote class="quote"><span data-en="“Thank you so much Luminus! The website turned out beautiful, just as we imagined. Now our customers see the whole catalog on their phones and message us directly on WhatsApp.”">"¡Muchas gracias Luminus! La página quedó hermosa, tal cual la imaginábamos. Ahora nuestros clientes ven todo el catálogo desde el celular y nos escriben directo por WhatsApp."</span><cite>VERÓNICA · VERO VENDE</cite></blockquote>
     <div class="ctas"><button type="button" class="btn solid" data-video-open="0"><span data-en="Watch video">Ver video</span> <span aria-hidden="true">▶</span></button><a class="btn ghost" href="https://www.verovende.com.ar" target="_blank" rel="noopener"><span data-en="Visit website">Ver sitio</span> <span aria-hidden="true">↗</span></a></div>
   </section>
@@ -371,7 +382,6 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
   <section class="slide-info" aria-label="Clemente Lavandería">
     <p class="kicker" data-en="Our work 02 · Rosario">Trabajos 02 · Rosario</p>
     <h2 class="title">Clemente Lavandería</h2>
-    <p class="desc" data-en="Laundry and dry cleaning: services, prices and directions, with orders straight to WhatsApp.">Lavandería y tintorería: servicios, precios y cómo llegar, con pedidos directos por WhatsApp.</p>
     <blockquote class="quote"><span data-en="“Really grateful for the work. The website is clear and professional, and now customers find us online and reach out without hassle.”">"Súper agradecido con el trabajo. La web quedó clara y profesional, y ahora los clientes nos encuentran en internet y nos consultan sin vueltas."</span><cite>CRISTIAN · CLEMENTE LAVANDERÍA</cite></blockquote>
     <div class="ctas"><button type="button" class="btn solid" data-video-open="1"><span data-en="Watch video">Ver video</span> <span aria-hidden="true">▶</span></button><a class="btn ghost" href="https://clementelavanderia.com.ar" target="_blank" rel="noopener"><span data-en="Visit website">Ver sitio</span> <span aria-hidden="true">↗</span></a></div>
   </section>
@@ -379,7 +389,6 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
   <section class="slide-info" aria-label="Jedis del Sur">
     <p class="kicker" data-en="Our work 03 · Nationwide">Trabajos 03 · Todo el país</p>
     <h2 class="title">Jedis del Sur</h2>
-    <p class="desc" data-en="Online store with nationwide shipping.">Tienda online con envíos a todo el país.</p>
     <blockquote class="quote"><span data-en="“I had an import business but needed a website. I saw the offer, it was really affordable, and thanks to that I'm now selling all over the country.”">"Tenía un negocio de importaciones pero me hacía falta una web. Vi la oferta, me pareció bastante accesible, y gracias a eso ya estoy vendiendo en todo el país."</span><cite>ALEJANDRO · JEDIS DEL SUR</cite></blockquote>
     <div class="ctas"><button type="button" class="btn solid" data-video-open="2"><span data-en="Watch video">Ver video</span> <span aria-hidden="true">▶</span></button><a class="btn ghost" href="https://jedisdelsur.com.ar" target="_blank" rel="noopener"><span data-en="Visit website">Ver sitio</span> <span aria-hidden="true">↗</span></a></div>
   </section>
@@ -392,6 +401,15 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
       <a href="mailto:luminusiaros@gmail.com">luminusiaros@gmail.com</a>
       <span>Rosario, Santa Fe</span>
     </div>
+    <p class="desc" data-en="Fill in the form and we'll get back to you shortly, or message us directly.">Completá el formulario y te contactamos a la brevedad, o escribinos directo.</p>
+    <div class="ctas"><a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="Message on WhatsApp">Escribir por WhatsApp</span> <span aria-hidden="true">→</span></a></div>
+  </section>
+
+</main>
+
+<aside class="fpanel" id="fpanel" aria-label="Formulario de contacto">
+  <h3 data-en="REQUEST A FREE CONSULTATION">SOLICITÁ TU ASESORAMIENTO</h3>
+  <div class="m-only contact-lines" style="margin-top:12px"><a class="wa1" href="#" target="_blank" rel="noopener">WhatsApp +54 9 341 651-4065</a><a href="mailto:luminusiaros@gmail.com">luminusiaros@gmail.com</a><span>Rosario, Santa Fe</span></div>
     <form class="lead" id="leadForm" action="https://formsubmit.co/luminusiaros@gmail.com" method="POST" novalidate>
       <input type="hidden" name="_subject" value="Nueva consulta desde luminusia.com.ar" data-en-value="Nueva consulta EN INGLÉS (cliente del exterior) desde luminusia.com.ar">
       <input type="hidden" name="Idioma" value="Español" data-en-value="Inglés (cliente del exterior)">
@@ -415,9 +433,7 @@ src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></n
       <div class="full"><button type="submit" class="btn solid lf-btn"><span data-en="Send inquiry">Enviar consulta</span> <span aria-hidden="true">→</span></button></div>
       <p class="lf-status" id="lfStatus" role="status" aria-live="polite"></p>
     </form>
-  </section>
-
-</main>
+</aside>
 
 <div class="ctrl">
   <div class="arrows">
@@ -504,13 +520,14 @@ setLang(qs === 'en' || qs === 'es' ? qs : (store('lm-lang') === 'en' ? 'en' : 'e
 function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
 function go(i){ target = clamp(Math.round(i), 0, N - 1); }
 function snap(){ clearTimeout(idleT); idleT = setTimeout(function(){ go(target); }, 170); }
-function inScrollable(el){ return el && el.closest && el.closest('.slide-info.is-active, .modal, input, select, textarea'); }
+function inScrollable(el){ return el && el.closest && el.closest('.slide-info.is-active, .modal, .fpanel, input, select, textarea'); }
 
 window.addEventListener('wheel', function(e){
   if ($('.modal.open')) return;
   var sc = inScrollable(e.target);
   if (sc && sc.classList && sc.classList.contains('slide-info') && sc.scrollHeight > sc.clientHeight + 2) return;
-  if (sc && !(sc.classList && sc.classList.contains('slide-info'))) return;
+  if (sc && sc.classList && sc.classList.contains('fpanel') && sc.scrollHeight > sc.clientHeight + 2) return;
+  if (sc && !(sc.classList && (sc.classList.contains('slide-info') || sc.classList.contains('fpanel')))) return;
   var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
   if (e.deltaMode === 1) d *= 30;
   target = clamp(target + d * 0.0024, -0.3, N - 0.7); snap();
@@ -518,7 +535,7 @@ window.addEventListener('wheel', function(e){
 
 window.addEventListener('pointerdown', function(e){
   if ($('.modal.open') || e.button > 0) return;
-  if (e.target.closest('a, button:not(.card), input, select, textarea, label, .slide-info.is-active .lead')) return;
+  if (e.target.closest('a, button:not(.card), input, select, textarea, label, .fpanel')) return;
   drag = {x:e.clientX, y:e.clientY, t:target}; moved = false;
 });
 window.addEventListener('pointermove', function(e){
@@ -599,16 +616,20 @@ $$('.modal').forEach(function(m){ m.addEventListener('click', function(e){ if (e
 /* ---------- 3D: posiciones ---------- */
 function layout(){
   var w = window.innerWidth, h = window.innerHeight, mobile = w < 900;
-  var ch = mobile ? Math.min(h * 0.32, 300) : Math.min(h * 0.62, 560);
-  var cw = Math.round(ch * 0.52);
+  var cw = mobile ? Math.min(w * 0.84, 380) : Math.min(540, w * 0.38, (h * 0.36) / 0.6);
+  var ch = Math.round(cw * (mobile ? 0.68 : 0.6));
+  var topH = document.querySelector('.top').offsetHeight;
+  document.documentElement.style.setProperty('--top-h', (topH + 6) + 'px');
   if (mobile){
-    var topH = document.querySelector('.top').offsetHeight, ct = topH + 8 + ch / 2;
+    var ct = topH + 10 + ch / 2;
     document.documentElement.style.setProperty('--ring-top', Math.round(ct) + 'px');
     document.documentElement.style.setProperty('--info-max', Math.round(h - (ct + ch / 2) - 6) + 'px');
+  } else {
+    document.documentElement.style.setProperty('--ring-top', Math.round(Math.max(topH + 30 + ch / 2, h * 0.34)) + 'px');
   }
   document.documentElement.style.setProperty('--ch', Math.round(ch) + 'px');
   document.documentElement.style.setProperty('--cw', cw + 'px');
-  return {R: mobile ? 620 : 1150, step: mobile ? 30 : 19, mobile: mobile};
+  return {R: mobile ? 900 : 1500, step: mobile ? 26 : 22, mobile: mobile};
 }
 var L = layout();
 window.addEventListener('resize', function(){ L = layout(); });
@@ -618,7 +639,7 @@ function place(){
   for (var i = 0; i < N; i++){
     var d = i - pos, a = d * L.step, rad = a * Math.PI / 180;
     var x = Math.sin(rad) * L.R, z = (Math.cos(rad) - 1) * L.R - Math.abs(d) * 60, y = Math.abs(d) * 14;
-    var op = d < 0 ? clamp(1 - (-d) * (L.mobile ? 0.6 : 0.85), 0, 1) : clamp(1 - (d - (L.mobile ? 1.2 : 2.2)) * 0.8, 0, 1);
+    var op = d < 0 ? clamp(1 - (-d) * (L.mobile ? 0.6 : 0.7), 0, 1) : clamp(1 - (d - (L.mobile ? 1.2 : 2.2)) * 0.8, 0, 1);
     var c = cards[i];
     c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + (-a).toFixed(2) + 'deg) skewX(' + tilt.toFixed(2) + 'deg)';
     c.style.opacity = op.toFixed(3);
@@ -652,7 +673,7 @@ function drawBg(){
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = mq.matches ? '#050507' : 'rgba(5,5,7,0.36)'; ctx.fillRect(0, 0, W, H);
   var speed = mq.matches ? 0 : 0.0016 + Math.min(Math.abs(vel) * 0.12, 0.05), dir = vel < 0 ? -1 : 1;
-  var cx = W * (L.mobile ? 0.5 : 0.66) + (rx - W / 2) * 0.03, cy = H * (L.mobile ? 0.33 : 0.47) + (ry - H / 2) * 0.03, F = Math.max(W, H) * 0.15;
+  var cx = W * 0.5 + (rx - W / 2) * 0.03, cy = H * 0.36 + (ry - H / 2) * 0.03, F = Math.max(W, H) * 0.15;
   ctx.globalCompositeOperation = 'lighter';
   for (var i = 0; i < stars.length; i++){
     var p = stars[i], z0 = p[2];
