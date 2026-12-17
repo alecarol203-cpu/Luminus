@@ -1,878 +1,187 @@
 <!DOCTYPE html>
-<html lang="es" class="no-js">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Luminus — Tu página web profesional lista en 48 horas | Toda Argentina</title>
-<meta name="description" content="Páginas web profesionales para emprendimientos de toda Argentina. Listas en menos de 48 horas, con dominio y hosting incluidos. Landing page $150.000 o página con 2 secciones extra $250.000.">
-<link rel="icon" href="assets/logo.png?v=20260919">
+<meta name="description" content="Páginas web profesionales para emprendimientos de toda Argentina. Listas en menos de 48 horas, con diseño, hosting y dominio ya abonados por 1 año. Landing page $150.000 o página con 2 secciones extra $250.000.">
+<meta property="og:title" content="Luminus — Tu página web profesional, lista en menos de 48 horas">
+<meta property="og:description" content="Diseño, hosting y dominio ya abonados por 1 año. Landing page $150.000 · Página + Secciones $250.000.">
+<meta property="og:image" content="https://www.luminusia.com.ar/poster-verovende.jpg">
+<meta property="og:url" content="https://www.luminusia.com.ar/">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="assets/logo.png?v=20261217">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+:root{--bg:#050507;--text:#ecebf4;--muted:#b4b3c6;--dim:#8d8ca3;--line:rgba(236,235,244,.14);--violet:#a79cff;--blue:#7fb6ff;--mono:'JetBrains Mono',ui-monospace,monospace;--sans:'Space Grotesk',system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased}
+body{touch-action:none;overscroll-behavior:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+.app{position:fixed;inset:0;height:100vh;height:100svh;z-index:1}
 
-  :root{
-    --bg: #07060f;
-    --bg-alt: #0b0a19;
-    --surface: #131024;
-    --surface-2: #171432;
-    --line: rgba(150, 140, 220, 0.16);
-    --blue: #4fc3f7;
-    --violet: #8b6ff5;
-    --lilac: #d9a6e8;
-    --text: #f4f2fb;
-    --muted: #a29fc4;
-    --muted-2: #726f96;
-    --grad: linear-gradient(120deg, var(--blue) 0%, var(--violet) 55%, var(--lilac) 100%);
-    --grad-soft: linear-gradient(120deg, rgba(79,195,247,0.16) 0%, rgba(139,111,245,0.16) 55%, rgba(217,166,232,0.16) 100%);
-    --radius: 22px;
-    --maxw: 1180px;
-    --ease: cubic-bezier(.16,.84,.44,1);
-  }
+/* header */
+.top{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 40px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--sans);font-size:15px;font-weight:500;letter-spacing:.3em}
+.brand img{width:38px;height:38px;border-radius:50%}
+.nav{display:flex;gap:4px}
+.nav button,.lang button{min-height:44px;padding:0 12px;background:none;border:0;color:var(--muted);letter-spacing:inherit;text-transform:inherit;font-family:var(--mono);font-size:12px;cursor:pointer;transition:color .3s}
+.nav button:hover,.nav button.on{color:#fff}
+.lang{display:flex;align-items:center;color:var(--dim)}
+.lang button{padding:0 8px}
+.lang button.on{color:#fff}
 
-  *{ box-sizing: border-box; }
-  html{ scroll-behavior: smooth; }
-  html.no-js .reveal{ opacity:1 !important; transform:none !important; filter:none !important; }
-  body{
-    margin:0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'Manrope', sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-    position: relative;
-  }
-  body::before{
-    content:'';
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.035;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  }
-  h1,h2,h3,h4{
-    font-family: 'Unbounded', sans-serif;
-    line-height: 1.15;
-    margin: 0;
-    font-weight: 700;
-    letter-spacing: -0.01em;
-  }
-  p{ margin: 0; }
-  a{ color: inherit; text-decoration: none; }
-  img{ max-width: 100%; display:block; }
-  button{ font-family: inherit; cursor: pointer; }
-  ::selection{ background: var(--violet); color: #fff; }
+/* stage */
+.stage{position:absolute;inset:0;perspective:1400px;perspective-origin:66% 47%;z-index:2}
+.ring{position:absolute;left:66%;top:47%;transform-style:preserve-3d}
+.card{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);margin:calc(var(--ch) / -2) 0 0 calc(var(--cw) / -2);padding:0;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b0b12;cursor:pointer;will-change:transform,opacity;text-align:left;transition:border-color .4s}
+.card.is-active{border-color:rgba(236,235,244,.45)}
+.card .glow{position:absolute;inset:0;opacity:.9}
+.card .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px);pointer-events:none}
+.card .bar{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;align-items:center;gap:6px;height:34px;padding:0 16px;border-bottom:1px solid var(--line);background:rgba(5,5,7,.45);font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted)}
+.card .bar i{width:7px;height:7px;border-radius:50%;background:#3a3a4a}
+.card .bar span{margin-left:8px}
+.card .face{position:absolute;inset:34px 0 0;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:24px;z-index:1}
+.card .num{position:absolute;right:20px;bottom:18px;z-index:3;font-family:var(--mono);font-size:34px;color:rgba(236,235,244,.42)}
+.card video,.card .poster{position:absolute;inset:34px 0 0;width:100%;height:calc(100% - 34px);object-fit:cover;object-position:top}
+.card .shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(to top,rgba(5,5,7,.95),transparent);z-index:1}
+.f-kicker{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--violet)}
+.f-big{font-size:clamp(34px,3.4vw,52px);font-weight:300;letter-spacing:-.03em;line-height:1}
+.f-name{font-size:24px;font-weight:400;line-height:1.1;max-width:75%}
+.f-play{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--text)}
+.f-play b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid rgba(236,235,244,.6);font-size:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{padding:6px 10px;border:1px solid rgba(236,235,244,.25);border-radius:999px;font-size:12px;color:var(--text);background:rgba(5,5,7,.35)}
+.steps-face{display:flex;flex-direction:column;gap:18px;margin-bottom:auto;margin-top:20px}
+.steps-face div{display:flex;gap:14px;align-items:baseline;font-size:17px;line-height:1.3}
+.steps-face b{font-family:var(--mono);font-weight:400;font-size:12px;color:var(--violet)}
+.logo-face{position:absolute;inset:34px 0 0;display:grid;place-items:center}
+.logo-face img{width:56%;max-width:220px;border-radius:50%;box-shadow:0 0 80px rgba(167,156,255,.45)}
+.contact-face{display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.4;margin-bottom:auto;margin-top:16px}
+.contact-face small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--dim);margin-bottom:2px}
 
-  .wrap{
-    max-width: var(--maxw);
-    margin: 0 auto;
-  }
+/* info panel */
+.info{position:absolute;left:48px;top:50%;width:min(540px,40vw);height:0;z-index:10}
+.slide-info{position:absolute;left:0;top:0;width:100%;transform:translateY(-46%);opacity:0;visibility:hidden;transition:opacity .45s ease,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .45s;pointer-events:none}
+.slide-info.is-active{opacity:1;visibility:visible;transform:translateY(-50%);transition:opacity .6s ease .1s,transform .8s cubic-bezier(.2,.7,.2,1) .05s,visibility 0s;pointer-events:auto}
+.kicker{margin:0 0 16px;font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--violet)}
+.title{margin:0;font-weight:300;font-size:clamp(36px,4.4vw,66px);line-height:1.02;letter-spacing:-.03em}
+.desc{margin:18px 0 0;font-size:17px;line-height:1.6;color:var(--muted)}
+.desc strong{color:var(--text);font-weight:500}
+.price-line{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+.price-old{color:var(--dim);text-decoration:line-through;font-size:18px}
+.price-tag{font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.incl{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:9px;font-size:15px;color:var(--muted)}
+.incl li{display:flex;gap:10px}
+.incl li::before{content:"";flex:none;width:6px;height:6px;margin-top:8px;border-radius:50%;background:var(--violet)}
+.incl li.hl{color:var(--text)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:50px;padding:0 26px;border:1px solid var(--text);border-radius:999px;background:transparent;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--text);color:var(--bg)}
+.btn.solid{background:var(--text);color:var(--bg)}
+.btn.solid:hover{background:transparent;color:var(--text)}
+.btn.ghost{border-color:rgba(236,235,244,.3)}
+.quote{margin:18px 0 0;padding-left:16px;border-left:1px solid var(--violet);font-size:16px;line-height:1.6;color:var(--muted)}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:var(--dim)}
 
-  .grad-text{
-    background: var(--grad);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: grad-shift 8s ease-in-out infinite;
-  }
-  @keyframes grad-shift{ 0%,100%{ background-position: 0% 50%; } 50%{ background-position: 100% 50%; } }
+/* form */
+.lead{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px;margin-top:24px}
+.lead label{display:flex;flex-direction:column;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.lead .full{grid-column:1 / -1}
+.lead input,.lead select,.lead textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(236,235,244,.25);border-radius:0;padding:8px 0;color:var(--text);font:16px var(--sans);outline:none;transition:border-color .3s}
+.lead input:focus,.lead select:focus,.lead textarea:focus{border-color:var(--violet)}
+.lead select option{background:#0b0b12;color:var(--text)}
+.lead textarea{resize:none}
+.lead .lf-invalid{border-color:#ff8a8a}
+.lead .honey{position:absolute;left:-9999px}
+.lf-status{grid-column:1 / -1;margin:0;min-height:20px;font-size:14px;color:var(--muted)}
+.lf-status.ok{color:#9ff0c0}.lf-status.err{color:#ffb0b0}
+.lf-status a{text-decoration:underline}
+.contact-lines{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px;font-size:15px;color:var(--muted)}
+.contact-lines a:hover{color:#fff}
 
-  /* focus visibility */
-  a:focus-visible, button:focus-visible{
-    outline: 2px solid var(--blue);
-    outline-offset: 3px;
-    border-radius: 4px;
-  }
+/* controls */
+.ctrl{position:absolute;right:40px;bottom:32px;z-index:12;display:flex;flex-direction:column;align-items:flex-end;gap:14px}
+.arrows{display:flex;gap:10px}
+.arrows button,.wa-mini{display:grid;place-items:center;width:48px;height:48px;border:1px solid rgba(236,235,244,.3);border-radius:50%;background:rgba(5,5,7,.4);cursor:pointer;font-size:18px;transition:background .3s,color .3s}
+.arrows button:hover{background:var(--text);color:var(--bg)}
+.wa-mini{display:none;background:#25d366;border-color:#25d366;color:#04120a}
+.meter{display:flex;align-items:center;gap:14px;font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted)}
+.track{position:relative;width:140px;height:1px;background:rgba(236,235,244,.18)}
+.track i{position:absolute;left:0;top:-.5px;height:2px;width:0;background:var(--violet)}
+.hint{color:var(--dim)}
 
-  /* Scoped reduced-motion: kill heavy parallax/cursor effects & spinning loops,
-     but keep gentle reveals + ambient float so the site never reads as "dead"
-     on machines where this flag is on by default. */
-  @media (prefers-reduced-motion: reduce){
-    .bg-orb, .circuit-svg path, .section-circuit path, .circuit-svg circle, .section-circuit circle,
-    .marquee-track, .cursor-ring, .cursor-dot{ animation: none !important; }
-    .parallax-el{ transform: none !important; }
-    .reveal{ transition-duration: 0.4s !important; }
-  }
+/* modals */
+.modal{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(3,3,6,.82);backdrop-filter:blur(10px)}
+.modal.open{display:flex}
+.modal .box{position:relative;max-height:90vh;overflow:auto;background:#0b0b12;border:1px solid var(--line);border-radius:16px;touch-action:pan-y}
+.modal .x{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border:0;border-radius:50%;background:rgba(5,5,7,.7);cursor:pointer;font-size:20px}
+.vbox{display:flex;flex-wrap:wrap;width:min(860px,100%)}
+.vbox video{width:min(360px,100%);max-height:80vh;background:#000;display:block}
+.vbox .vtext{flex:1 1 280px;padding:36px 32px}
+.fbox{width:min(720px,100%);padding:40px 36px}
+.fbox h2{margin:0 0 24px;font-weight:300;font-size:36px;letter-spacing:-.02em}
+.fbox details{border-top:1px solid var(--line);padding:16px 0}
+.fbox summary{cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.fbox summary::after{content:"+";color:var(--violet);font-family:var(--mono)}
+.fbox details[open] summary::after{content:"–"}
+.fbox details p{margin:10px 0 0;color:var(--muted);line-height:1.6}
+.fbox .more{margin-top:24px;font-size:14px;color:var(--muted)}
+.fbox .more a{text-decoration:underline}
 
-  /* ---------- background texture ---------- */
-  .bg-orb{
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(90px);
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.55;
-    will-change: transform;
-  }
-  .bg-orb.a{ width: 520px; height: 520px; top: -180px; left: -120px; background: radial-gradient(circle, rgba(79,195,247,0.35), transparent 70%); animation: orb-float 15s ease-in-out infinite; }
-  .bg-orb.b{ width: 620px; height: 620px; top: 30%; right: -220px; background: radial-gradient(circle, rgba(139,111,245,0.30), transparent 70%); animation: orb-float 19s ease-in-out infinite -5s; }
-  .bg-orb.c{ width: 480px; height: 480px; bottom: -160px; left: 20%; background: radial-gradient(circle, rgba(217,166,232,0.22), transparent 70%); animation: orb-float 21s ease-in-out infinite -10s; }
-  @keyframes orb-float{
-    0%,100%{ transform: translate(0,0); }
-    50%{ transform: translate(34px,-26px); }
-  }
+/* cursor */
+.cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:60;pointer-events:none;border-radius:50%;transform:translate(-100px,-100px)}
+.cur-dot{width:5px;height:5px;margin:-2.5px 0 0 -2.5px;background:#fff}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(236,235,244,.7);display:grid;place-items:center;font-family:var(--mono);font-size:10px;letter-spacing:.14em;transition:width .3s,height .3s,margin .3s,background .3s}
+.cur-ring.big{width:88px;height:88px;margin:-44px 0 0 -44px;background:rgba(167,156,255,.16)}
+@media (hover:hover) and (pointer:fine){body.has-cursor,body.has-cursor .card,body.has-cursor button,body.has-cursor a{cursor:none}}
+@media not ((hover:hover) and (pointer:fine)){.cur-dot,.cur-ring{display:none}}
 
-  /* ---------- scroll progress ---------- */
-  .scroll-progress{
-    position: fixed;
-    top: 0; left: 0;
-    height: 3px;
-    width: 0%;
-    background: var(--grad);
-    z-index: 300;
-    transition: width 0.1s linear;
-  }
+/* lang */
+html[lang="en"] .price-old{display:none}
 
-  /* ---------- preloader ---------- */
-  .preloader{
-    position: fixed; inset: 0; z-index: 500;
-    background: var(--bg);
-    display:flex; align-items:center; justify-content:center;
-    animation: pl-hide 0.6s ease 1.35s forwards;
-  }
-  .preloader img{
-    width: 84px; height: 84px; border-radius: 50%;
-    animation: pl-pulse 1.1s ease-in-out infinite;
-    filter: drop-shadow(0 0 30px rgba(139,111,245,0.55));
-  }
-  @keyframes pl-pulse{ 0%,100%{ transform: scale(0.92); opacity:0.75; } 50%{ transform: scale(1.05); opacity:1; } }
-  @keyframes pl-hide{ to{ opacity:0; visibility:hidden; pointer-events:none; } }
-  .preloader.skip{ display:none; }
-
-  /* ---------- header ---------- */
-  header{
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: rgba(7,6,15,0.72);
-    backdrop-filter: blur(14px);
-    border-bottom: 1px solid var(--line);
-    transition: box-shadow 0.3s ease, background 0.3s ease;
-  }
-  header.scrolled{ box-shadow: 0 12px 40px rgba(0,0,0,0.35); background: rgba(7,6,15,0.9); }
-  header .wrap{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 18px 32px;
-  }
-  .brand{ display:flex; align-items:center; gap: 13px; }
-  .brand img{ height: 54px; width: 54px; object-fit: cover; border-radius: 50%; box-shadow: 0 0 0 2px rgba(150,140,220,0.25), 0 0 22px rgba(139,111,245,0.35); transition: box-shadow 0.3s ease, transform 0.3s ease; }
-  .brand:hover img{ transform: rotate(-8deg); box-shadow: 0 0 0 2px rgba(150,140,220,0.4), 0 0 30px rgba(139,111,245,0.6); }
-  .brand-text{ display:flex; flex-direction:column; line-height:1.15; }
-  .brand-text strong{ font-family:'Unbounded',sans-serif; font-weight:700; font-size: 1.28rem; letter-spacing: 0.01em; }
-  .brand-text em{ font-style:normal; font-size: 0.72rem; font-weight:600; letter-spacing: 0.06em; color: var(--blue); }
-  nav{ display:flex; gap: 32px; }
-  nav a{ position:relative; font-size: 1.04rem; font-weight: 600; color: var(--muted); transition: color 0.2s; }
-  nav a::after{ content:''; position:absolute; left:0; right:0; bottom:-6px; height:2px; background: var(--grad); transform: scaleX(0); transform-origin: left; transition: transform 0.3s var(--ease); }
-  nav a:hover{ color: var(--text); }
-  nav a:hover::after{ transform: scaleX(1); }
-  .nav-cta{
-    background: var(--grad);
-    color: #0a0716;
-    font-weight: 700;
-    padding: 10px 20px;
-    border-radius: 100px;
-    font-size: 0.92rem;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .nav-cta:hover{ transform: translateY(-2px); box-shadow: 0 8px 22px rgba(139,111,245,0.4); }
-  .nav-toggle{
-    display:none;
-    background:none;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    color: var(--text);
-    width: 42px; height: 42px;
-    align-items:center; justify-content:center;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .nav-toggle span{ display:block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; transition: transform 0.25s ease, opacity 0.25s ease; }
-  .nav-toggle.open span:nth-child(1){ transform: translateY(6px) rotate(45deg); }
-  .nav-toggle.open span:nth-child(2){ opacity: 0; }
-  .nav-toggle.open span:nth-child(3){ transform: translateY(-6px) rotate(-45deg); }
-
-  .mobile-nav{
-    position: fixed;
-    top: 0; right: 0;
-    height: 100vh;
-    width: min(320px, 82vw);
-    background: var(--bg-alt);
-    border-left: 1px solid var(--line);
-    z-index: 150;
-    padding: 100px 32px 40px;
-    display:flex;
-    flex-direction:column;
-    gap: 26px;
-    transform: translateX(100%);
-    transition: transform 0.35s var(--ease);
-    box-shadow: -20px 0 60px rgba(0,0,0,0.4);
-  }
-  .mobile-nav.open{ transform: translateX(0); }
-  .mobile-nav a{ font-size: 1.15rem; font-weight: 700; color: var(--text); }
-  .mobile-nav .nav-cta{ text-align:center; margin-top: 10px; }
-  .nav-scrim{
-    position: fixed; inset:0; background: rgba(0,0,0,0.5);
-    z-index: 140; opacity:0; pointer-events:none; transition: opacity 0.3s ease;
-  }
-  .nav-scrim.open{ opacity:1; pointer-events:auto; }
-
-  @media (max-width: 860px){
-    nav#main-nav{ display:none; }
-    #navCtaDesktop{ display:none; }
-    .nav-toggle{ display:flex; }
-  }
-
-  /* ---------- custom cursor accent (desktop, fine pointer only) ---------- */
-  .cursor-dot, .cursor-ring{
-    position: fixed; top:0; left:0; z-index: 260; pointer-events:none;
-    border-radius: 50%; transform: translate(-50%,-50%);
-    opacity: 0;
-  }
-  .cursor-dot{ width:6px; height:6px; background: var(--blue); transition: opacity 0.3s ease; }
-  .cursor-ring{ width:34px; height:34px; border:1.5px solid rgba(150,140,220,0.55); transition: opacity 0.3s ease, width 0.25s ease, height 0.25s ease, border-color 0.25s ease; }
-  .cursor-ring.hovering{ width:52px; height:52px; border-color: var(--lilac); }
-  body.cursor-ready .cursor-dot, body.cursor-ready .cursor-ring{ opacity: 1; }
-
-  /* ---------- hero ---------- */
-  .hero{
-    position: relative;
-    padding: 168px 32px 70px;
-    text-align: center;
-    overflow: hidden;
-    z-index: 1;
-  }
-  .hero-spotlight{
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(480px circle at var(--x,50%) var(--y,30%), rgba(139,111,245,0.20), transparent 65%);
-    transition: background 0.15s ease-out;
-    pointer-events: none;
-  }
-  .hero-logo{
-    width: 190px;
-    height: 190px;
-    object-fit: cover;
-    border-radius: 50%;
-    margin: 0 auto 22px;
-    box-shadow: 0 0 0 3px rgba(150,140,220,0.28), 0 0 60px rgba(139,111,245,0.5);
-    filter: drop-shadow(0 0 40px rgba(139,111,245,0.45));
-    animation: logo-in 1.1s var(--ease) both, logo-hover 5s ease-in-out 1.2s infinite;
-  }
-  @keyframes logo-in{
-    from{ opacity:0; transform: scale(0.85) translateY(-10px); }
-    to{ opacity:1; transform: scale(1) translateY(0); }
-  }
-  @keyframes logo-hover{ 0%,100%{ transform: translateY(0); } 50%{ transform: translateY(-8px); } }
-  .hero-tag{
-    display:inline-flex;
-    align-items:center;
-    gap: 8px;
-    padding: 8px 18px;
-    border-radius: 100px;
-    background: var(--grad-soft);
-    border: 1px solid var(--line);
-    color: var(--text);
-    font-weight: 700;
-    font-size: 0.9rem;
-    margin-bottom: 26px;
-    animation: rise 1s 0.1s var(--ease) both;
-  }
-  .hero-tag::before{ content:''; width:7px; height:7px; border-radius:50%; background: var(--grad); animation: node-pulse 3.4s ease-in-out infinite; }
-  .hero h1{
-    font-size: clamp(2.1rem, 5vw, 3.75rem);
-    max-width: 900px;
-    margin: 0 auto;
-    animation: rise 1s 0.15s var(--ease) both;
-  }
-  .hero .sub{
-    max-width: 560px;
-    margin: 26px auto 0;
-    color: var(--muted);
-    font-size: 1.08rem;
-    animation: rise 1s 0.3s var(--ease) both;
-  }
-  @keyframes rise{
-    from{ opacity:0; transform: translateY(18px); filter: blur(6px); }
-    to{ opacity:1; transform: translateY(0); filter: blur(0); }
-  }
-  .hero-ctas{
-    display:flex; gap:16px; justify-content:center; flex-wrap:wrap;
-    margin-top: 38px;
-    animation: rise 1s 0.45s var(--ease) both;
-  }
-  .btn-primary, .btn-secondary{
-    padding: 15px 30px;
-    border-radius: 100px;
-    font-weight: 700;
-    font-size: 0.96rem;
-    border: none;
-    display:inline-flex;
-    align-items:center;
-    gap: 8px;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-primary{
-    background: var(--grad);
-    color: #0a0716;
-    box-shadow: 0 8px 30px rgba(139,111,245,0.35);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  .btn-primary::after{
-    content:'';
-    position:absolute; top:0; left:-60%;
-    width: 50%; height: 100%;
-    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.55), transparent);
-    transform: skewX(-20deg);
-    transition: left 0.6s ease;
-  }
-  .btn-primary:hover::after{ left: 130%; }
-  .btn-primary:hover{ transform: translateY(-2px); box-shadow: 0 12px 34px rgba(139,111,245,0.5); }
-  .btn-secondary{
-    background: transparent;
-    color: var(--text);
-    border: 1px solid var(--line);
-    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
-  }
-  .btn-secondary:hover{ border-color: var(--blue); background: rgba(79,195,247,0.08); transform: translateY(-2px); }
-
-  .scroll-cue{
-    position:absolute; left:50%; bottom:18px; transform: translateX(-50%);
-    display:flex; flex-direction:column; align-items:center; gap:6px;
-    color: var(--muted-2); font-size: 0.72rem; letter-spacing:0.08em; text-transform:uppercase;
-    animation: rise 1s 0.7s var(--ease) both;
-  }
-  .scroll-cue .chev{ width:14px; height:14px; border-right:1.5px solid var(--muted-2); border-bottom:1.5px solid var(--muted-2); transform: rotate(45deg); animation: chev-bounce 1.8s ease-in-out infinite; }
-  @keyframes chev-bounce{ 0%,100%{ transform: rotate(45deg) translate(0,0); opacity:0.5; } 50%{ transform: rotate(45deg) translate(4px,4px); opacity:1; } }
-
-  .circuit-svg{
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    opacity: 0.55;
-  }
-  .circuit-svg path{
-    fill:none;
-    stroke-width: 1.4;
-    stroke-linecap: round;
-    stroke-dasharray: 6 10;
-    animation: dash-flow 22s linear infinite;
-  }
-  .circuit-svg circle{
-    animation: node-pulse 3.4s ease-in-out infinite;
-  }
-  @keyframes dash-flow{ to{ stroke-dashoffset: -400; } }
-  @keyframes node-pulse{ 0%,100%{ opacity: 0.4; } 50%{ opacity: 1; } }
-
-  /* ---------- marquee ---------- */
-  .marquee{
-    position: relative; z-index:1;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding: 18px 0;
-    overflow: hidden;
-    background: var(--bg-alt);
-    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  }
-  .marquee-track{
-    display:flex; width: max-content;
-    gap: 56px;
-    animation: marquee-scroll 32s linear infinite;
-  }
-  .marquee:hover .marquee-track{ animation-play-state: paused; }
-  .marquee-track span{
-    display:flex; align-items:center; gap: 12px;
-    font-family:'Unbounded',sans-serif; font-weight:600; font-size: 0.95rem;
-    color: var(--muted); white-space:nowrap;
-  }
-  .marquee-track span::before{ content:''; width:6px; height:6px; border-radius:50%; background: var(--grad); flex-shrink:0; }
-  @keyframes marquee-scroll{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
-
-  /* ---------- section shell ---------- */
-  section{ position: relative; z-index: 1; padding: 84px 32px; }
-  .eyebrow-dot{ display:inline-flex; align-items:center; gap:8px; color: var(--blue); font-weight:700; font-size: 1.1rem; margin-bottom: 14px; }
-  .eyebrow-dot::before{ content:''; width:8px; height:8px; border-radius:50%; background: var(--grad); animation: node-pulse 3.4s ease-in-out infinite; }
-
-  .reveal h2{ position:relative; display:inline-block; }
-  .reveal h2::after{
-    content:''; display:block; height:3px; width:0; margin-top:14px;
-    background: var(--grad); border-radius:3px;
-    transition: width 0.7s var(--ease) 0.25s;
-  }
-  .reveal.in-view h2::after{ width: 64px; }
-  [style*="text-align:center"] .reveal h2::after, .hook-centered h2::after{ margin-left:auto; margin-right:auto; }
-
-  /* ---------- hook ---------- */
-  .hook-centered{
-    text-align: center;
-    max-width: 780px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .hook-centered h2{ font-size: clamp(2rem, 4.2vw, 3.1rem); }
-  .hook-centered h2::after{ margin-left:auto; margin-right:auto; }
-  .hook-centered p{ color: var(--muted); margin-top: 20px; font-size: 1.22rem; line-height: 1.6; }
-
-  /* ---------- pricing ---------- */
-  .pricing-inner{
-    display:grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    gap: 56px;
-    align-items: center;
-  }
-  .laptop-mock{
-    animation: float-slow 6s ease-in-out infinite;
-    filter: drop-shadow(0 30px 40px rgba(0,0,0,0.5));
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-  .laptop-mock.reveal{ transform:none; opacity:0; transition: opacity 1s ease 0.15s; }
-  .laptop-mock.reveal.in-view{ opacity:1; }
-  @keyframes float-slow{
-    0%,100%{ transform: translateY(0); }
-    50%{ transform: translateY(-14px); }
-  }
-  .section-circuit{
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    opacity: 0.4;
-    pointer-events: none;
-  }
-  .section-circuit path{
-    fill:none;
-    stroke-width: 1.3;
-    stroke-linecap: round;
-    stroke-dasharray: 6 10;
-    animation: dash-flow 22s linear infinite;
-  }
-  .section-circuit circle{ animation: node-pulse 3.4s ease-in-out infinite; }
-  .price-card{
-    position: relative;
-    max-width: 620px;
-    width: 100%;
-    background: linear-gradient(165deg, #1c1938, var(--surface-2) 55%);
-    border: 1px solid var(--line);
-    padding: 40px 40px;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 34px), calc(100% - 34px) 100%, 0 100%);
-    box-shadow: 0 40px 80px -20px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.06);
-    transform-style: preserve-3d;
-    will-change: transform;
-    transition: box-shadow 0.4s ease;
-  }
-  .price-card::before{
-    content:'';
-    position:absolute; inset:0;
-    padding: 1px;
-    clip-path: inherit;
-    background: var(--grad-soft);
-    z-index:-1;
-  }
-  .price-card:hover{ box-shadow: 0 50px 100px -20px rgba(139,111,245,0.35), inset 0 1px 0 rgba(255,255,255,0.08); }
-  .price-card h3{ font-size: 1.5rem; }
-  .price-card .tag{ color: var(--muted); margin-top: 10px; font-size: 0.98rem; }
-  .price-row{ display:flex; align-items:baseline; gap: 14px; margin: 24px 0 6px; flex-wrap: wrap; }
-  .price-old{ color: var(--muted-2); text-decoration: line-through; font-size: 1.2rem; }
-  .price-new{ font-family:'Unbounded',sans-serif; font-size: 2.6rem; font-weight: 800; }
-  .grad-text.price-new{ background: var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .price-note{ color: var(--muted-2); font-size: 0.86rem; }
-  .feature-list{ list-style:none; margin: 22px 0 0; padding:0; display:flex; flex-direction:column; gap: 14px; }
-  .feature-list li{ display:flex; align-items:flex-start; gap: 12px; font-size: 0.98rem; }
-  .check{ flex-shrink:0; margin-top:3px; }
-  .maintenance{
-    margin-top: 24px;
-    padding: 18px 20px;
-    border-radius: 16px;
-    background: rgba(79,195,247,0.06);
-    border: 1px solid rgba(79,195,247,0.2);
-    font-size: 0.93rem;
-    color: var(--muted);
-  }
-  .maintenance strong{ color: var(--text); }
-  .price-card .btn-primary{ margin-top: 24px; width:100%; justify-content:center; }
-  .price-card.reveal > *{ opacity:0; transform: translateY(14px); transition: opacity 0.6s ease, transform 0.6s ease; }
-  .price-card.reveal.in-view > *{ opacity:1; transform: translateY(0); }
-  .price-card.reveal.in-view > *:nth-child(1){ transition-delay: 0.05s; }
-  .price-card.reveal.in-view > *:nth-child(2){ transition-delay: 0.1s; }
-  .price-card.reveal.in-view > *:nth-child(3){ transition-delay: 0.16s; }
-  .price-card.reveal.in-view > *:nth-child(4){ transition-delay: 0.22s; }
-  .price-card.reveal.in-view > *:nth-child(5){ transition-delay: 0.28s; }
-  .price-card.reveal.in-view > *:nth-child(6){ transition-delay: 0.34s; }
-
-  /* ---------- testimonials ---------- */
-  .carousel-wrap{ position: relative; }
-  .carousel{
-    display:flex;
-    gap: 26px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    padding: 8px 4px 20px;
-    scrollbar-width: none;
-  }
-  .carousel::-webkit-scrollbar{ display:none; }
-  .test-card{
-    scroll-snap-align: start;
-    flex: 0 0 min(340px, 82vw);
-    background: var(--surface);
-    border-radius: 18px;
-    border: 1px solid var(--line);
-    overflow: hidden;
-    box-shadow: 0 24px 50px -16px rgba(0,0,0,0.5);
-    transition: transform 0.4s var(--ease), box-shadow 0.4s ease;
-  }
-  .test-card:hover{ transform: translateY(-8px); box-shadow: 0 34px 70px -14px rgba(139,111,245,0.4); }
-  .video-frame{ position:relative; aspect-ratio: 576 / 1280; background:#000; overflow:hidden; }
-  .video-frame video{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    background: #000;
-    display:block;
-  }
-  .video-frame::before{
-    content:''; position:absolute; inset:0; padding:1.5px; border-radius:inherit;
-    background: var(--grad-soft); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none; z-index:2; opacity:0.7;
-  }
-  .play-badge{
-    position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
-    background: linear-gradient(180deg, rgba(7,6,15,0.05), rgba(7,6,15,0.55));
-    transition: opacity 0.35s ease; z-index:3; pointer-events:none;
-  }
-  .play-badge svg{
-    width:58px; height:58px; padding:2px;
-    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.5));
-    animation: play-pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes play-pulse{ 0%,100%{ transform: scale(1); } 50%{ transform: scale(1.07); } }
-  .video-frame.playing .play-badge{ opacity:0; }
-  .test-quote{ padding: 20px 22px 24px; }
-  .test-quote .name{ font-weight: 800; font-family:'Unbounded',sans-serif; font-size: 0.9rem; margin-bottom: 8px; }
-  .test-quote .name::before{ content:''; display:inline-block; width:8px; height:8px; border-radius:50%; background: var(--grad); margin-right:8px; }
-  .test-quote p{ color: var(--muted); font-size: 0.92rem; font-style: italic; line-height: 1.55; }
-  .carousel-nav{ display:flex; gap: 12px; justify-content:center; margin-top: 6px; }
-  .carousel-nav button{
-    width: 40px; height:40px; border-radius:50%;
-    background: var(--surface); border:1px solid var(--line); color: var(--text);
-    display:flex; align-items:center; justify-content:center;
-    transition: border-color 0.2s ease, transform 0.2s ease;
-  }
-  .carousel-nav button:hover{ border-color: var(--blue); transform: translateY(-2px); }
-
-  /* ---------- cv section ---------- */
-  .cv-hook{ max-width: 720px; }
-  .cv-hook h2{ font-size: clamp(1.7rem, 3.4vw, 2.5rem); }
-  .cv-hook p{ color: var(--muted); margin-top: 20px; font-size: 1.03rem; }
-  .cv-hook .disclaimer{
-    margin-top: 22px;
-    display:inline-block;
-    padding: 12px 18px;
-    border-radius: 12px;
-    background: rgba(217,166,232,0.08);
-    border: 1px solid rgba(217,166,232,0.3);
-    color: var(--lilac);
-    font-weight: 700;
-    font-size: 0.92rem;
-  }
-  .cv-offer{
-    margin-top: 32px;
-    display:grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 40px;
-    align-items: start;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 34px;
-  }
-  .cv-offer ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap: 14px; }
-  .cv-offer li{ display:flex; gap: 12px; font-size: 0.98rem; align-items:flex-start; }
-  .cv-price-box{ text-align:center; padding: 26px; border-radius: 16px; background: var(--bg-alt); border: 1px solid var(--line); }
-  .cv-price-box .price-new{ font-size: 2.1rem; }
-  .cv-price-box p{ color: var(--muted); font-size: 0.86rem; margin-top: 8px; }
-  .cv-price-box .btn-primary{ width:100%; justify-content:center; margin-top: 18px; }
-
-  .cv-gallery{
-    margin-top: 38px;
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-  }
-  .cv-mock{
-    position: relative;
-    background: #f4f2fb;
-    border-radius: 12px;
-    padding: 10px;
-    box-shadow: 0 30px 60px -12px rgba(0,0,0,0.5);
-    transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
-    overflow: hidden;
-    transform-style: preserve-3d;
-    will-change: transform;
-  }
-  .cv-mock::after{
-    content:''; position:absolute; inset:0;
-    background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.55) 50%, transparent 60%);
-    transform: translateX(-120%); transition: transform 0.7s ease;
-  }
-  .cv-item:hover .cv-mock::after{ transform: translateX(120%); }
-  .cv-item:hover .cv-mock{ box-shadow: 0 34px 70px -10px rgba(139,111,245,0.4); }
-  .cv-mock img{ width:100%; border-radius: 6px; display:block; }
-  .cv-item:nth-child(1) .cv-mock{ transform: rotate(-2.5deg); }
-  .cv-item:nth-child(2) .cv-mock{ transform: rotate(1.5deg); }
-  .cv-item:nth-child(3) .cv-mock{ transform: rotate(-1deg); }
-  .cv-item:hover .cv-mock{ transform: rotate(0deg) translateY(-6px); }
-  .cv-item .test-quote{ padding: 20px 4px 0; }
-
-  /* ---------- contact ---------- */
-  .contact-inner{
-    display:grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    background: linear-gradient(165deg, #17142e, var(--surface) 60%);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 42px;
-    box-shadow: 0 40px 80px -24px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.05);
-  }
-  .contact-info h2{ font-size: clamp(1.6rem, 3vw, 2.2rem); }
-  .contact-list{ list-style:none; margin: 22px 0 0; padding:0; display:flex; flex-direction:column; gap: 16px; }
-  .contact-list li{ display:flex; gap: 14px; align-items:flex-start; }
-  .contact-list .ico{
-    width: 40px; height: 40px; border-radius: 12px;
-    background: var(--grad-soft); border: 1px solid var(--line);
-    display:flex; align-items:center; justify-content:center; flex-shrink:0;
-    transition: transform 0.3s ease;
-  }
-  .contact-list li:hover .ico{ transform: scale(1.1) rotate(-6deg); }
-  .contact-list .label{ color: var(--muted-2); font-size: 0.8rem; margin-bottom: 3px; }
-  .contact-list .value{ font-weight: 700; font-size: 1rem; }
-  .contact-cta{
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    text-align:center; gap: 18px;
-    padding: 30px; border-radius: 16px;
-    background: var(--bg-alt); border: 1px solid var(--line);
-  }
-  .contact-cta h3{ font-size: 1.25rem; }
-  .contact-cta p{ color: var(--muted); font-size: 0.94rem; }
-
-  /* ---------- footer ---------- */
-  footer{
-    padding: 40px 32px 120px;
-    text-align:center;
-    color: var(--muted-2);
-    font-size: 0.86rem;
-    border-top: 1px solid var(--line);
-  }
-  footer .brand{ justify-content:center; margin-bottom: 12px; }
-  footer .brand img{ height: 40px; width: 40px; }
-  .social-ico{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    margin-top: 20px;
-    color: var(--text);
-    border: 1px solid var(--line);
-    background: var(--grad-soft);
-    transition: transform 0.25s ease, border-color 0.25s ease, color 0.25s ease;
-  }
-  .social-ico:hover{ transform: translateY(-3px); border-color: var(--lilac); color: var(--lilac); }
-
-  /* ---------- floating whatsapp button ---------- */
-  .float-stack{ position: fixed; right: 22px; bottom: 22px; z-index: 200; display:flex; flex-direction:column; align-items:flex-end; gap: 12px; }
-  .wa-float{
-    position: relative;
-    display:flex;
-    align-items:center;
-    gap: 12px;
-    background: #17c964;
-    color: #06170d;
-    padding: 14px 20px 14px 14px;
-    border-radius: 100px;
-    font-weight: 800;
-    font-size: 0.9rem;
-    box-shadow: 0 10px 30px rgba(23,201,100,0.4);
-  }
-  .wa-float .ring{
-    position:absolute; inset:0; border-radius:100px;
-    box-shadow: 0 0 0 0 rgba(23,201,100,0.55);
-    animation: wa-pulse 2.6s ease-out infinite;
-  }
-  @keyframes wa-pulse{
-    0%{ box-shadow: 0 0 0 0 rgba(23,201,100,0.5); }
-    70%{ box-shadow: 0 0 0 16px rgba(23,201,100,0); }
-    100%{ box-shadow: 0 0 0 0 rgba(23,201,100,0); }
-  }
-  .wa-float svg{ flex-shrink:0; }
-  @media (max-width: 560px){
-    .wa-float span{ display:none; }
-    .wa-float{ padding: 14px; }
-  }
-
-  /* ---------- scroll reveal ---------- */
-  .reveal{
-    opacity: 0;
-    transform: translateY(30px);
-    filter: blur(4px);
-    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease), filter 0.8s var(--ease);
-  }
-  .reveal.in-view{ opacity: 1; transform: translateY(0); filter: blur(0); }
-  .carousel .test-card.reveal:nth-child(2){ transition-delay: 0.12s; }
-  .carousel .test-card.reveal:nth-child(3){ transition-delay: 0.24s; }
-  .cv-gallery .cv-item.reveal:nth-child(2){ transition-delay: 0.12s; }
-  .cv-gallery .cv-item.reveal:nth-child(3){ transition-delay: 0.24s; }
-
-  #webs{ background: radial-gradient(700px circle at 10% 10%, rgba(79,195,247,0.05), transparent 60%), radial-gradient(700px circle at 90% 90%, rgba(139,111,245,0.05), transparent 60%); }
-  #testimonios{ background: radial-gradient(700px circle at 90% 10%, rgba(139,111,245,0.05), transparent 60%), radial-gradient(700px circle at 10% 90%, rgba(217,166,232,0.05), transparent 60%); }
-  #cvs{ background: radial-gradient(700px circle at 10% 20%, rgba(217,166,232,0.05), transparent 60%), radial-gradient(700px circle at 90% 80%, rgba(79,195,247,0.05), transparent 60%); }
-  #contacto{ background: radial-gradient(700px circle at 85% 15%, rgba(79,195,247,0.06), transparent 60%); }
-
-  @media (max-width: 900px){
-    .cv-offer, .contact-inner, .pricing-inner{ grid-template-columns: 1fr; }
-    .cv-gallery{ grid-template-columns: 1fr; max-width: 340px; margin-left:auto; margin-right:auto; }
-    section{ padding: 60px 20px; }
-    .hero{ padding: 150px 20px 60px; }
-    .price-card{ padding: 32px 24px; }
-    .laptop-mock{ max-width: 280px; margin: 0 auto; }
-    .cursor-dot, .cursor-ring{ display:none; }
-  }
-
-  /* ---------- landing v2: cupos, trabajos, proceso, faq ---------- */
-  .cupos-badge{ display:inline-flex; align-items:center; gap:10px; margin: 22px auto 0; padding: 9px 18px; border-radius: 100px;
-    background: rgba(255,196,77,0.08); border: 1px solid rgba(255,196,77,0.35); color: #ffd98a; font-weight: 700; font-size: 0.92rem;
-    animation: rise 1s 0.38s var(--ease) both; }
-  .cupos-badge strong{ color:#fff; }
-  .cupos-dot{ width:9px; height:9px; border-radius:50%; background:#ffc44d; box-shadow: 0 0 0 0 rgba(255,196,77,0.6); animation: cupos-pulse 2s infinite; flex:none; }
-  @keyframes cupos-pulse{ 0%{ box-shadow:0 0 0 0 rgba(255,196,77,0.55);} 70%{ box-shadow:0 0 0 10px rgba(255,196,77,0);} 100%{ box-shadow:0 0 0 0 rgba(255,196,77,0);} }
-  .price-card .cupos-line{ margin-top: 12px; text-align:center; color:#ffd98a; font-weight:700; font-size:0.9rem; }
-  .section-cta{ text-align:center; margin-top: 40px; }
-  .section-cta .btn-primary{ display:inline-flex; }
-  .section-cta small{ display:block; margin-top: 12px; color: var(--muted-2); font-size: 0.86rem; }
-
-  .work-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px; max-width: var(--maxw); margin: 0 auto; }
-  .work-card{ display:flex; flex-direction:column; background: var(--surface); border:1px solid var(--line); border-radius: var(--radius); overflow:hidden;
-    color: var(--text); text-decoration:none; transition: transform .35s var(--ease), border-color .35s, box-shadow .35s; }
-  .work-card:hover{ transform: translateY(-6px); border-color: rgba(139,111,245,0.5); box-shadow: 0 30px 60px -24px rgba(139,111,245,0.45); }
-  .work-card img{ width:100%; aspect-ratio: 4/5; object-fit: cover; object-position: top; display:block; border-bottom:1px solid var(--line); }
-  .work-body{ padding: 18px 20px 22px; }
-  .work-body h3{ font-size: 1.05rem; }
-  .work-body p{ color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
-  .work-link{ display:inline-flex; align-items:center; gap:6px; margin-top: 12px; color: var(--blue); font-weight: 700; font-size: 0.9rem; }
-
-  .steps{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: var(--maxw); margin: 0 auto; counter-reset: step; }
-  .step{ position:relative; background: linear-gradient(165deg, #1c1938, var(--surface-2) 60%); border:1px solid var(--line); border-radius: var(--radius); padding: 30px 26px 28px; }
-  .step-num{ display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:50%; background: var(--grad);
-    color:#0a0716; font-family:'Unbounded',sans-serif; font-weight:800; font-size:1.05rem; margin-bottom: 16px; }
-  .step h3{ font-size: 1.1rem; }
-  .step p{ color: var(--muted); margin-top: 10px; font-size: 0.95rem; line-height: 1.55; }
-
-  .faq-list{ max-width: 780px; margin: 0 auto; display:flex; flex-direction:column; gap: 10px; }
-  .faq-list details{ background: var(--surface); border:1px solid var(--line); border-radius: 16px; padding: 0 22px; transition: border-color .3s; }
-  .faq-list details[open]{ border-color: rgba(139,111,245,0.45); }
-  .faq-list summary{ cursor:pointer; list-style:none; padding: 18px 0; font-weight: 800; font-size: 1rem; display:flex; justify-content:space-between; align-items:center; gap: 16px; }
-  .faq-list summary::-webkit-details-marker{ display:none; }
-  .faq-list summary::after{ content:'+'; font-size: 1.4rem; color: var(--blue); transition: transform .3s; flex:none; }
-  .faq-list details[open] summary::after{ transform: rotate(45deg); }
-  .faq-list details p{ color: var(--muted); padding-bottom: 18px; line-height: 1.6; font-size: 0.96rem; }
-  .footer-cv{ color: var(--muted); font-size: 0.88rem; }
-  .footer-cv a{ color: var(--blue); }
-  @media (max-width: 900px){
-    .work-grid, .steps{ grid-template-columns: 1fr; max-width: 460px; }
-  }
-  .hero .sub.sub-strong{ max-width: 760px; font-size: clamp(1.2rem, 2.2vw, 1.55rem); font-weight: 700; color: var(--text); letter-spacing: 0.01em; }
-
-
-  /* ================= PORTADA: TÍTULO A LA IZQUIERDA + FORMULARIO (v2026-10-19) ================= */
-  .hero{ text-align: left; padding-top: 130px; padding-bottom: 90px; }
-  .hero-grid{ max-width: var(--maxw); margin: 0 auto; display:grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 72px); align-items: center; }
-  .hero-copy h1{ margin: 0; max-width: 640px; font-size: clamp(2.1rem, 4.4vw, 3.5rem); }
-  .hero-copy .sub{ margin: 24px 0 0; }
-  .hero-copy .hero-ctas{ justify-content: flex-start; }
-  .lead-form{
-    background: #fff; color: #23222b; border-radius: 22px; padding: clamp(24px, 3vw, 34px);
-    box-shadow: 0 30px 80px -20px rgba(139,111,245,0.55), 0 0 0 1px rgba(255,255,255,0.08);
-    display:flex; flex-direction:column; gap: 10px;
-    animation: rise 1s 0.35s var(--ease) both;
-  }
-  .lead-form h2{ font-family:'Unbounded',sans-serif; font-size: clamp(1.25rem, 2vw, 1.6rem); font-weight: 700; color:#23222b; margin: 0; line-height: 1.2; }
-  .lead-form-sub{ color:#6b6a78; margin: -4px 0 8px; font-size: .98rem; }
-  .lead-form input, .lead-form select, .lead-form textarea{
-    width:100%; font: inherit; font-size: 1rem; color:#23222b; background:#fff;
-    border: 1px solid #e3e2ea; border-radius: 14px; padding: 13px 18px; outline: none;
-    transition: border-color .2s ease, box-shadow .2s ease;
-  }
-  .lead-form textarea{ resize: vertical; min-height: 92px; }
-  .lead-form ::placeholder{ color:#8a8996; }
-  .lead-form input:focus, .lead-form select:focus, .lead-form textarea:focus{ border-color: var(--violet); box-shadow: 0 0 0 3px rgba(139,111,245,0.18); }
-  .lead-form .lf-invalid{ border-color:#e5484d; }
-  .lf-label{ font-weight: 700; font-size: .95rem; color:#23222b; margin-top: 4px; }
-  .lf-select{ position:relative; }
-  .lf-select select{ appearance:none; -webkit-appearance:none; padding-right: 46px; cursor:pointer; }
-  .lf-select::after{ content:''; position:absolute; right:20px; top:50%; width:9px; height:9px; border-right:2px solid #23222b; border-bottom:2px solid #23222b; transform: translateY(-70%) rotate(45deg); pointer-events:none; }
-  .lf-btn{ margin-top: 6px; width:100%; border:none; border-radius:100px; padding: 16px 24px; font-weight: 800; font-size: 1.05rem; color:#fff; background: var(--grad); background-size: 200% 200%; transition: transform .25s ease, box-shadow .25s ease, opacity .2s; }
-  .lf-btn:hover{ transform: translateY(-2px); box-shadow: 0 12px 30px rgba(139,111,245,0.45); }
-  .lf-btn:disabled{ opacity:.65; transform:none; cursor: wait; }
-  .lf-status{ margin: 0; font-size: .92rem; min-height: 1.2em; color:#6b6a78; text-align:center; }
-  .lf-status.ok{ color:#1a7f4b; font-weight:700; }
-  .lf-status.err{ color:#c4282d; font-weight:700; }
-  .lf-honey{ position:absolute !important; left:-9999px !important; width:1px; height:1px; opacity:0; }
-  .sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-  @media (max-width: 900px){
-    .hero{ padding-top: 130px; text-align:center; }
-    .hero-grid{ grid-template-columns: 1fr; }
-    .hero-copy h1{ margin: 0 auto; }
-    .hero-copy .sub{ margin: 22px auto 0; }
-    .hero-copy .hero-ctas{ justify-content: center; }
-    .lead-form{ text-align:left; max-width: 560px; width: 100%; margin: 0 auto; }
-    .hero .scroll-cue{ display:none; }
-  }
-
-  /* cursor personalizado: punto blanco + aro que se agranda sobre los botones */
-  .cursor-dot, .cursor-ring{ mix-blend-mode: difference; z-index: 400; }
-  .cursor-dot{ width:8px; height:8px; background:#fff; }
-  .cursor-ring{ width:38px; height:38px; border:1.5px solid #fff; transition: opacity .3s ease, width .3s var(--ease), height .3s var(--ease), background .3s ease; }
-  .cursor-ring.hovering{ width:74px; height:74px; border-color:#fff; background: rgba(255,255,255,0.12); }
-  @media (hover: hover) and (pointer: fine){
-    body.cursor-ready, body.cursor-ready a, body.cursor-ready button{ cursor: none; }
-  }
-
-  /* dos ofertas lado a lado */
-  #webs .pricing-inner{ grid-template-columns: 1fr 1fr; gap: 32px; align-items: stretch; }
-  #webs .price-card{ max-width: none; display:flex; flex-direction:column; }
-  #webs .price-card .btn-primary{ margin-top: auto; }
-  #webs .price-card .maintenance{ margin-bottom: 24px; }
-  .price-label{ display:inline-block; margin-top: 4px; padding: 5px 14px; border-radius: 100px; background: var(--grad-soft); border: 1px solid var(--line); color: var(--text); font-weight: 700; font-size: .9rem; align-self: flex-start; }
-  .price-card--plus{ background: linear-gradient(165deg, #2a2050, var(--surface-2) 60%); border-color: rgba(217,166,232,0.35); }
-  .plan-badge{ align-self: flex-start; margin-bottom: 14px; padding: 6px 14px; border-radius: 100px; background: var(--grad); color: #0a0716; font-weight: 800; font-size: .8rem; letter-spacing: .03em; }
-  .feature-plus{ color: var(--text); background: rgba(217,166,232,0.08); border: 1px solid rgba(217,166,232,0.25); border-radius: 12px; padding: 10px 12px; margin: 0 -12px; }
-  @media (max-width: 900px){ #webs .pricing-inner{ grid-template-columns: 1fr; } #webs .price-card{ max-width: 620px; margin: 0 auto; } }
-  .price-group{ display:inline-flex; align-items:center; gap:12px; white-space:nowrap; }
-  @media (max-width:420px){ .price-group .price-new{ font-size:2.1rem; } .price-final{ font-size:.8rem !important; padding:3px 9px !important; } }
-  .price-final{ font-family:'Unbounded',sans-serif; font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:.08em; color: var(--text); padding: 4px 12px; border-radius: 100px; border: 1px solid var(--line); background: rgba(255,255,255,0.06); align-self:center; }
-
-  /* ---------- selector de idioma ES / EN ---------- */
-  .header-actions{ display:flex; align-items:center; gap: 14px; }
-  .lang-switch{ display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:100px; border:1px solid var(--line); background: rgba(255,255,255,0.05); }
-  .lang-switch .globe{ width:16px; height:16px; margin: 0 4px 0 6px; color: var(--muted); flex-shrink:0; }
-  .lang-switch button{ background:none; border:0; color: var(--muted); font: 700 .8rem/1 'Manrope',sans-serif; letter-spacing:.06em; padding: 7px 10px; border-radius:100px; cursor:pointer; transition: color .2s, background .2s; }
-  .lang-switch button:hover{ color: var(--text); }
-  .lang-switch button.active{ background: var(--grad); color:#0a0716; }
-  html[lang="en"] .price-old{ display:none; }
-  @media (max-width: 400px){ .lang-switch .globe{ display:none; } .lang-switch button{ padding:7px 8px; } .brand-text strong{ font-size:1.1rem; } .brand img{ height:46px; width:46px; } }
+/* tablet & phone */
+@media (max-width:900px){
+  .top{flex-wrap:wrap;padding:14px 18px 6px;row-gap:0}
+  .brand{font-size:13px}.brand img{width:32px;height:32px}
+  .nav{order:3;width:100%;justify-content:space-between;margin:0 -10px}
+  .nav button{font-size:10.5px;padding:0 6px;letter-spacing:.08em}
+  .card .f-name{font-size:17px}
+  .card .f-play{display:none}
+  .card .num{font-size:22px;right:14px;bottom:12px}
+  .card .face{padding:16px;gap:8px}
+  .f-big{font-size:30px}
+  .chips span{font-size:11px;padding:4px 8px}
+  .card .f-kicker{font-size:10px}
+  .steps-face div{font-size:14px}
+  .contact-face{font-size:12px}
+  .stage{perspective-origin:50% var(--ring-top,33%)}
+  .ring{left:50%;top:var(--ring-top,33%)}
+  .info{left:0;right:0;top:auto;bottom:0;width:auto;height:auto;min-height:0}
+  .slide-info{top:auto;bottom:0;transform:translateY(16px);max-height:var(--info-max,58vh);overflow:auto;padding:26px 20px 88px;background:linear-gradient(to top,rgba(5,5,7,1) 70%,rgba(5,5,7,0));touch-action:pan-y}
+  .slide-info.is-active{transform:none}
+  .kicker{font-size:11px;margin-bottom:10px}
+  .title{font-size:clamp(26px,7.4vw,38px)}
+  .desc{font-size:15px;margin-top:12px}
+  .incl{font-size:14px;margin-top:14px;gap:6px}
+  .ctas{margin-top:18px}
+  .btn{min-height:46px;padding:0 20px;font-size:12px}
+  .ctrl{left:18px;right:18px;bottom:16px;flex-direction:row-reverse;justify-content:space-between;align-items:center}
+  .wa-mini{display:grid}
+  .hint{display:none}
+  .track{width:80px}
+  body.is-contact .stage{opacity:0;pointer-events:none}
+  body.is-contact .slide-info.is-active{max-height:calc(100svh - 110px)}
+  .lead{grid-template-columns:1fr}
+  .fbox{padding:32px 22px}
+  .vbox .vtext{padding:24px 20px}
+}
+@media (prefers-reduced-motion:reduce){.slide-info,.slide-info.is-active{transition:none}}
 </style>
 
 <!-- Meta Pixel Code -->
@@ -888,870 +197,519 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '2270054587147360');
 fbq('track', 'PageView');
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"
-/></noscript>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=2270054587147360&ev=PageView&noscript=1"></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<div class="preloader" id="preloader"><img src="assets/logo-badge.png?v=20260919" alt="Luminus"></div>
-
-<div class="scroll-progress" id="scrollProgress"></div>
-<div class="bg-orb a parallax-el" data-depth="0.06"></div>
-<div class="bg-orb b parallax-el" data-depth="0.1"></div>
-<div class="bg-orb c parallax-el" data-depth="0.04"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="cursor-dot" id="cursorDot"></div>
-
-<header id="siteHeader">
-  <div class="wrap">
-    <a href="#inicio" class="brand">
-      <img src="assets/logo-badge.png?v=20260919" alt="Luminus Agencia IA">
-      <span class="brand-text"><strong>Luminus</strong><em>Agencia IA</em></span>
-    </a>
-    <nav id="main-nav">
-      <a href="#trabajos">Trabajos</a>
-      <a href="#webs">Precio</a>
-      <a href="#proceso">Cómo trabajamos</a>
-      <a href="#faq">Preguntas</a>
-    </nav>
-    <div class="header-actions">
-    <div class="lang-switch" role="group" aria-label="Idioma / Language">
-      <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 3.9 5.8 3.9 9.5s-1.3 6.9-3.9 9.5c-2.6-2.6-3.9-5.8-3.9-9.5S9.4 5.1 12 2.5z"/></svg>
-      <button type="button" data-lang="es" class="active" aria-pressed="true" title="Español">ES</button>
-      <button type="button" data-lang="en" aria-pressed="false" title="English">EN</button>
-    </div>
-    <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="nav-cta" id="navCtaDesktop" target="_blank" rel="noopener">Quiero mi página web</a>
-    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
-    </div>
-  </div>
+<div class="app" id="app">
+<header class="top">
+  <a class="brand" href="#inicio" data-go="0"><img src="assets/logo-badge.png?v=20261217" alt="" width="38" height="38">LUMINUS</a>
+  <nav class="nav" aria-label="Secciones">
+    <button type="button" data-go="1" data-en="Pricing">Precio</button>
+    <button type="button" data-go="3" data-en="How we work">Proceso</button>
+    <button type="button" data-go="4" data-en="Our work">Trabajos</button>
+    <button type="button" data-go="7" data-en="Contact">Contacto</button>
+    <button type="button" id="faqBtn" data-en="FAQ">Preguntas</button>
+  </nav>
+  <div class="lang" role="group" aria-label="Idioma / Language"><button type="button" data-lang="es" class="on">ES</button>/<button type="button" data-lang="en">EN</button></div>
 </header>
 
-<div class="nav-scrim" id="navScrim"></div>
-<nav class="mobile-nav" id="mobileNav">
-  <a href="#trabajos">Trabajos</a>
-  <a href="#webs">Precio</a>
-  <a href="#proceso">Cómo trabajamos</a>
-  <a href="#faq">Preguntas</a>
-  <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="nav-cta" target="_blank" rel="noopener">Quiero mi página web</a>
-</nav>
+<!-- ======= 3D: las tarjetas ======= -->
+<div class="stage" id="stage">
+  <div class="ring" id="ring">
 
-<section class="hero" id="inicio">
-  <div class="hero-spotlight" id="heroSpotlight"></div>
-  <svg class="circuit-svg parallax-el" data-depth="-0.05" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4fc3f7"/>
-        <stop offset="55%" stop-color="#8b6ff5"/>
-        <stop offset="100%" stop-color="#d9a6e8"/>
-      </linearGradient>
-    </defs>
-    <path d="M 220 560 L 220 460 L 320 400 L 440 400" stroke="url(#lineGrad)"/>
-    <path d="M 260 620 L 340 620 L 400 570 L 480 570" stroke="url(#lineGrad)"/>
-    <path d="M 980 160 L 980 260 L 880 320 L 760 320 L 720 360" stroke="url(#lineGrad)"/>
-    <path d="M 940 100 L 860 100 L 800 150" stroke="url(#lineGrad)"/>
-    <path d="M 300 130 L 380 130 L 430 180" stroke="url(#lineGrad)"/>
-    <path d="M 900 600 L 820 600 L 780 560 L 720 560" stroke="url(#lineGrad)"/>
-    <circle cx="440" cy="400" r="5" fill="#4fc3f7"/>
-    <circle cx="220" cy="460" r="4" fill="#8b6ff5"/>
-    <circle cx="480" cy="570" r="4" fill="#d9a6e8"/>
-    <circle cx="760" cy="320" r="5" fill="#8b6ff5"/>
-    <circle cx="720" cy="360" r="4" fill="#d9a6e8"/>
-    <circle cx="800" cy="150" r="4" fill="#4fc3f7"/>
-    <circle cx="430" cy="180" r="4" fill="#4fc3f7"/>
-    <circle cx="720" cy="560" r="5" fill="#d9a6e8"/>
-  </svg>
-
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <span class="hero-tag">Diseño web profesional · Toda Argentina</span>
-      <h1>Tu página web profesional,<br><span class="grad-text">lista en menos de 48 horas.</span></h1>
-      <p class="sub sub-strong">Hosting, dominio y diseño web acorde a tu marca.</p>
-      <div class="hero-ctas">
-        <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a>
-        <a href="#trabajos" class="btn-secondary">Ver trabajos y precio</a>
-      </div>
+    <div class="card" role="button" tabindex="-1" aria-label="Luminus">
+      <div class="glow" style="background:radial-gradient(circle at 50% 40%,rgba(167,156,255,.6),transparent 60%),radial-gradient(circle at 20% 95%,rgba(70,120,255,.4),transparent 55%)"></div>
+      <div class="bar"><i></i><i></i><span>luminusia.com.ar</span></div>
+      <div class="logo-face"><img src="assets/logo-badge.png?v=20261217" alt="" width="220" height="220"></div>
+      <div class="scan"></div><span class="num">01</span>
     </div>
 
-    <form class="lead-form" id="leadForm" action="https://formsubmit.co/luminusiaros@gmail.com" method="POST" novalidate>
-      <h2>Solicitá tu asesoramiento</h2>
-      <p class="lead-form-sub">Completá el formulario y te contactamos a la brevedad.</p>
+    <div class="card" role="button" tabindex="-1" aria-label="Landing page" data-wa="1">
+      <div class="glow" style="background:radial-gradient(circle at 70% 25%,rgba(167,156,255,.7),transparent 58%),radial-gradient(circle at 15% 95%,rgba(255,120,200,.35),transparent 55%)"></div>
+      <div class="bar"><i></i><i></i><span data-en="offer 01">oferta 01</span></div>
+      <div class="face">
+        <span class="f-kicker">Landing page</span>
+        <span class="f-big" data-en="USD 300">$150.000</span>
+        <div class="chips"><span data-en="Design">Diseño</span><span>Hosting</span><span data-en="Domain">Dominio</span></div>
+        <span class="f-kicker" style="color:var(--text)" data-en="Paid for 1 year">Abonados por 1 año</span>
+      </div>
+      <div class="scan"></div><span class="num">02</span>
+    </div>
+
+    <div class="card" role="button" tabindex="-1" aria-label="Página + Secciones" data-wa="2">
+      <div class="glow" style="background:radial-gradient(circle at 70% 25%,rgba(90,150,255,.75),transparent 58%),radial-gradient(circle at 15% 95%,rgba(167,156,255,.4),transparent 55%)"></div>
+      <div class="bar"><i></i><i></i><span data-en="offer 02">oferta 02</span></div>
+      <div class="face">
+        <span class="f-kicker" data-en="Landing + gallery">Página + Secciones</span>
+        <span class="f-big" data-en="USD 400">$250.000</span>
+        <div class="chips"><span data-en="Design">Diseño</span><span>Hosting</span><span data-en="Domain">Dominio</span><span data-en="+ image gallery">+ 2 secciones</span></div>
+        <span class="f-kicker" style="color:var(--text)" data-en="Paid for 1 year">Abonados por 1 año</span>
+      </div>
+      <div class="scan"></div><span class="num">03</span>
+    </div>
+
+    <div class="card" role="button" tabindex="-1" aria-label="3 pasos">
+      <div class="glow" style="background:radial-gradient(circle at 70% 30%,rgba(120,230,220,.45),transparent 58%),radial-gradient(circle at 20% 95%,rgba(120,90,255,.45),transparent 55%)"></div>
+      <div class="bar"><i></i><i></i><span data-en="process">proceso</span></div>
+      <div class="face">
+        <div class="steps-face">
+          <div><b>01</b><span data-en="Tell us about your business">Contanos tu negocio</span></div>
+          <div><b>02</b><span data-en="See your website in 48 h">Mirá tu web en 48 hs</span></div>
+          <div><b>03</b><span data-en="We adjust and publish">Ajustamos y publicamos</span></div>
+        </div>
+      </div>
+      <div class="scan"></div><span class="num">04</span>
+    </div>
+
+    <div class="card" role="button" tabindex="-1" aria-label="Vero Vende" data-video="0">
+      <img class="poster" src="poster-verovende.jpg?v=20261217" alt="" loading="lazy">
+      <video muted loop playsinline preload="none" poster="poster-verovende.jpg?v=20261217" data-src="testimonio-verovende.mp4?v=20260927"></video>
+      <div class="bar"><i></i><i></i><span>verovende.com.ar</span></div>
+      <div class="shade"></div>
+      <div class="face"><span class="f-kicker">Rosario</span><span class="f-name">Vero Vende</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
+      <span class="num">05</span>
+    </div>
+
+    <div class="card" role="button" tabindex="-1" aria-label="Clemente Lavandería" data-video="1">
+      <img class="poster" src="poster-clemente.jpg?v=20261217" alt="" loading="lazy">
+      <video muted loop playsinline preload="none" poster="poster-clemente.jpg?v=20261217" data-src="testimonio-clemente.mp4?v=20260927"></video>
+      <div class="bar"><i></i><i></i><span>clementelavanderia.com.ar</span></div>
+      <div class="shade"></div>
+      <div class="face"><span class="f-kicker">Rosario</span><span class="f-name">Clemente Lavandería</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
+      <span class="num">06</span>
+    </div>
+
+    <div class="card" role="button" tabindex="-1" aria-label="Jedis del Sur" data-video="2">
+      <img class="poster" src="assets/poster1.jpg?v=20261217" alt="" loading="lazy">
+      <video muted loop playsinline preload="none" poster="assets/poster1.jpg?v=20261217" data-src="assets/testimonio1.mp4?v=20260919"></video>
+      <div class="bar"><i></i><i></i><span>jedisdelsur.com.ar</span></div>
+      <div class="shade"></div>
+      <div class="face"><span class="f-kicker" data-en="Nationwide">Todo el país</span><span class="f-name">Jedis del Sur</span><span class="f-play"><b>▶</b><span data-en="WATCH TESTIMONIAL">VER TESTIMONIO</span></span></div>
+      <span class="num">07</span>
+    </div>
+
+    <div class="card" role="button" tabindex="-1" aria-label="Contacto" data-wa="1">
+      <div class="glow" style="background:radial-gradient(circle at 70% 25%,rgba(120,255,170,.35),transparent 58%),radial-gradient(circle at 20% 95%,rgba(167,156,255,.5),transparent 55%)"></div>
+      <div class="bar"><i></i><i></i><span data-en="contact">contacto</span></div>
+      <div class="face">
+        <div class="contact-face">
+          <div><small>WHATSAPP</small>+54 9 341 651-4065</div>
+          <div><small>EMAIL</small>luminusiaros@gmail.com</div>
+          <div><small data-en="CITY">CIUDAD</small>Rosario, Santa Fe</div>
+          <div><small data-en="HOURS">HORARIO</small><span data-en="Mon–Fri, 8:30 am to 5 pm">Lun a vie, 8:30 a 17 hs</span></div>
+        </div>
+        <span class="f-name" data-en="Let's talk">Hablemos</span>
+      </div>
+      <div class="scan"></div><span class="num">08</span>
+    </div>
+
+  </div>
+</div>
+
+<!-- ======= Textos de cada slide ======= -->
+<main class="info" id="info">
+
+  <section class="slide-info" id="inicio" aria-label="Inicio">
+    <p class="kicker" data-en="Professional web design · US &amp; worldwide">Diseño web profesional · Toda Argentina</p>
+    <h1 class="title" data-en-html="Your professional website,<br>ready in under 48 hours">Tu página web profesional,<br>lista en menos de 48 horas</h1>
+    <p class="desc" data-en-html="<strong>Design, hosting and domain included and already paid for 1 year.</strong> Mobile-ready, with a WhatsApp button and changes until it looks the way you imagined.">
+      <strong>Diseño, hosting y dominio incluidos y ya abonados por 1 año.</strong> Adaptada a celulares, con botón de WhatsApp y cambios hasta que quede como la imaginás.</p>
+    <div class="ctas">
+      <a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="I want my website">Quiero mi página web</span> <span aria-hidden="true">→</span></a>
+      <button type="button" class="btn ghost" data-go="1"><span data-en="See prices">Ver precios</span></button>
+    </div>
+  </section>
+
+  <section class="slide-info" id="precio" aria-label="Landing page">
+    <p class="kicker" data-en="Offer 01 · Landing page">Oferta 01 · Landing page</p>
+    <div class="price-line"><h2 class="title" data-en="USD 300">$150.000</h2><span class="price-old">$250.000</span><span class="price-tag" data-en="FINAL PRICE">PRECIO FINAL</span></div>
+    <ul class="incl">
+      <li class="hl" data-en="Design, hosting and domain already paid for 1 year">Diseño, hosting y dominio ya abonados por 1 año</li>
+      <li data-en="Ready in under 48 hours">Lista en menos de 48 horas</li>
+      <li data-en="Changes until you love it">Cambios hasta que quede a tu gusto</li>
+      <li data-en="Mobile-ready, with a direct WhatsApp button">Adaptada a celulares, con botón directo a WhatsApp</li>
+    </ul>
+    <div class="ctas"><a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="slide-info" aria-label="Página + Secciones">
+    <p class="kicker" data-en="Offer 02 · Landing page + image gallery">Oferta 02 · Página + Secciones</p>
+    <div class="price-line"><h2 class="title" data-en="USD 400">$250.000</h2><span class="price-old">$300.000</span><span class="price-tag" data-en="FINAL PRICE">PRECIO FINAL</span></div>
+    <ul class="incl">
+      <li class="hl" data-en="Design, hosting and domain already paid for 1 year">Diseño, hosting y dominio ya abonados por 1 año</li>
+      <li data-en="Everything in the landing page, plus an image gallery">Todo lo de la landing page, más 2 secciones extra con su enlace en el menú (por ejemplo Catálogo y Nosotros)</li>
+      <li data-en="Ready in under 48 hours">Lista en menos de 48 horas</li>
+      <li data-en="Mobile-ready, with a direct WhatsApp button">Adaptada a celulares, con botón directo a WhatsApp</li>
+    </ul>
+    <div class="ctas"><a class="btn solid wa2" href="#" target="_blank" rel="noopener"><span data-en="I want it">La quiero</span> <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="slide-info" id="proceso" aria-label="Cómo trabajamos">
+    <p class="kicker" data-en="How we work">Cómo trabajamos</p>
+    <h2 class="title" data-en="Your website online in 3 steps">Tu web online en 3 pasos</h2>
+    <ul class="incl">
+      <li class="hl" data-en="1. Tell us about your business on WhatsApp.">1. Contanos tu negocio por WhatsApp.</li>
+      <li class="hl" data-en="2. See your website in under 48 hours.">2. Mirá tu web en menos de 48 horas.</li>
+      <li class="hl" data-en="3. We adjust it and publish it on your domain.">3. La ajustamos y la publicamos en tu dominio.</li>
+    </ul>
+    <p class="desc" data-en="Everything is online, so we work with businesses anywhere.">Todo es online: trabajamos con emprendimientos de toda Argentina.</p>
+    <div class="ctas"><a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="Let's start">Empecemos</span> <span aria-hidden="true">→</span></a></div>
+  </section>
+
+  <section class="slide-info" id="trabajos" aria-label="Vero Vende">
+    <p class="kicker" data-en="Our work 01 · Rosario">Trabajos 01 · Rosario</p>
+    <h2 class="title">Vero Vende</h2>
+    <p class="desc" data-en="Buying and selling of objects with history: tableware, furniture and decor, with a gallery for each section.">Compra y venta de objetos con historia: vajilla, muebles y decoración, con galerías por sección.</p>
+    <blockquote class="quote"><span data-en="“Thank you so much Luminus! The website turned out beautiful, just as we imagined. Now our customers see the whole catalog on their phones and message us directly on WhatsApp.”">"¡Muchas gracias Luminus! La página quedó hermosa, tal cual la imaginábamos. Ahora nuestros clientes ven todo el catálogo desde el celular y nos escriben directo por WhatsApp."</span><cite>VERÓNICA · VERO VENDE</cite></blockquote>
+    <div class="ctas"><button type="button" class="btn solid" data-video-open="0"><span data-en="Watch video">Ver video</span> <span aria-hidden="true">▶</span></button><a class="btn ghost" href="https://www.verovende.com.ar" target="_blank" rel="noopener"><span data-en="Visit website">Ver sitio</span> <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="slide-info" aria-label="Clemente Lavandería">
+    <p class="kicker" data-en="Our work 02 · Rosario">Trabajos 02 · Rosario</p>
+    <h2 class="title">Clemente Lavandería</h2>
+    <p class="desc" data-en="Laundry and dry cleaning: services, prices and directions, with orders straight to WhatsApp.">Lavandería y tintorería: servicios, precios y cómo llegar, con pedidos directos por WhatsApp.</p>
+    <blockquote class="quote"><span data-en="“Really grateful for the work. The website is clear and professional, and now customers find us online and reach out without hassle.”">"Súper agradecido con el trabajo. La web quedó clara y profesional, y ahora los clientes nos encuentran en internet y nos consultan sin vueltas."</span><cite>CRISTIAN · CLEMENTE LAVANDERÍA</cite></blockquote>
+    <div class="ctas"><button type="button" class="btn solid" data-video-open="1"><span data-en="Watch video">Ver video</span> <span aria-hidden="true">▶</span></button><a class="btn ghost" href="https://clementelavanderia.com.ar" target="_blank" rel="noopener"><span data-en="Visit website">Ver sitio</span> <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="slide-info" aria-label="Jedis del Sur">
+    <p class="kicker" data-en="Our work 03 · Nationwide">Trabajos 03 · Todo el país</p>
+    <h2 class="title">Jedis del Sur</h2>
+    <p class="desc" data-en="Online store with nationwide shipping.">Tienda online con envíos a todo el país.</p>
+    <blockquote class="quote"><span data-en="“I had an import business but needed a website. I saw the offer, it was really affordable, and thanks to that I'm now selling all over the country.”">"Tenía un negocio de importaciones pero me hacía falta una web. Vi la oferta, me pareció bastante accesible, y gracias a eso ya estoy vendiendo en todo el país."</span><cite>ALEJANDRO · JEDIS DEL SUR</cite></blockquote>
+    <div class="ctas"><button type="button" class="btn solid" data-video-open="2"><span data-en="Watch video">Ver video</span> <span aria-hidden="true">▶</span></button><a class="btn ghost" href="https://jedisdelsur.com.ar" target="_blank" rel="noopener"><span data-en="Visit website">Ver sitio</span> <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="slide-info" id="contacto" aria-label="Contacto">
+    <p class="kicker" data-en="Contact · Mon–Fri, 8:30 am to 5 pm">Contacto · Lun a vie, 8:30 a 17 hs</p>
+    <h2 class="title" data-en="Let's start your website.">Empecemos tu página web.</h2>
+    <div class="contact-lines">
+      <a class="wa1" href="#" target="_blank" rel="noopener">WhatsApp +54 9 341 651-4065</a>
+      <a href="mailto:luminusiaros@gmail.com">luminusiaros@gmail.com</a>
+      <span>Rosario, Santa Fe</span>
+    </div>
+    <form class="lead" id="leadForm" action="https://formsubmit.co/luminusiaros@gmail.com" method="POST" novalidate>
       <input type="hidden" name="_subject" value="Nueva consulta desde luminusia.com.ar" data-en-value="Nueva consulta EN INGLÉS (cliente del exterior) desde luminusia.com.ar">
       <input type="hidden" name="Idioma" value="Español" data-en-value="Inglés (cliente del exterior)">
       <input type="hidden" name="_template" value="table">
       <input type="hidden" name="_captcha" value="false">
-      <input type="text" name="_honey" class="lf-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="sr-only" for="lfNombre">Tu nombre</label>
-      <input id="lfNombre" type="text" name="Nombre" placeholder="Tu nombre" autocomplete="name" required>
-      <label class="sr-only" for="lfEmail">Tu email</label>
-      <input id="lfEmail" type="email" name="email" placeholder="Tu email" autocomplete="email" required>
-      <label class="sr-only" for="lfTel">Tu teléfono</label>
-      <input id="lfTel" type="tel" name="Teléfono" placeholder="Tu teléfono" autocomplete="tel" required>
-      <label class="lf-label" for="lfServicio">Servicio de interés</label>
-      <div class="lf-select">
-        <select id="lfServicio" name="Servicio de interés" required>
+      <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label><span data-en="Name">Nombre</span><input type="text" name="Nombre" placeholder="Tu nombre" data-en-ph="Your name" autocomplete="name" required></label>
+      <label><span data-en="Phone">Teléfono</span><input type="tel" name="Teléfono" placeholder="Tu teléfono" data-en-ph="Your phone" autocomplete="tel" required></label>
+      <label class="full">Email<input type="email" name="email" placeholder="tu@email.com" data-en-ph="you@email.com" autocomplete="email" required></label>
+      <label class="full"><span data-en="Service">Servicio de interés</span>
+        <select name="Servicio de interés" required>
           <option value="" selected disabled>---</option>
-          <option>Landing page ($150.000)</option>
-          <option>Página + Secciones ($250.000)</option>
-          <option>Revisión de CV + LinkedIn con IA</option>
-          <option>Diseños de marketing con IA</option>
-          <option>Agentes de IA</option>
-          <option>Otro</option>
-        </select>
-      </div>
-      <label class="lf-label" for="lfMensaje">Mensaje</label>
-      <textarea id="lfMensaje" name="Mensaje" rows="3" placeholder="Contanos sobre tu proyecto"></textarea>
-      <button type="submit" class="lf-btn">Enviar consulta <span aria-hidden="true">→</span></button>
+          <option data-en="Landing page (USD 300)">Landing page ($150.000)</option>
+          <option data-en="Landing page + image gallery (USD 400)">Página + Secciones ($250.000)</option>
+          <option data-en="AI CV + LinkedIn review">Revisión de CV + LinkedIn con IA</option>
+          <option data-en="AI marketing designs">Diseños de marketing con IA</option>
+          <option data-en="AI agents">Agentes de IA</option>
+          <option data-en="Other">Otro</option>
+        </select></label>
+      <label class="full"><span data-en="Message">Mensaje</span><textarea name="Mensaje" rows="2" placeholder="Contanos sobre tu proyecto" data-en-ph="Tell us about your project"></textarea></label>
+      <div class="full"><button type="submit" class="btn solid lf-btn"><span data-en="Send inquiry">Enviar consulta</span> <span aria-hidden="true">→</span></button></div>
       <p class="lf-status" id="lfStatus" role="status" aria-live="polite"></p>
     </form>
-  </div>
-  <div class="scroll-cue"><span>Descubrí más</span><span class="chev"></span></div>
-</section>
+  </section>
 
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" id="marqueeTrack">
-    <span>Lista en menos de 48 hs</span><span>Dominio y hosting incluidos</span><span>Diseño a medida</span><span>Cambios a tu gusto</span><span>Toda Argentina</span>
-    <span>Lista en menos de 48 hs</span><span>Dominio y hosting incluidos</span><span>Diseño a medida</span><span>Cambios a tu gusto</span><span>Toda Argentina</span>
+</main>
+
+<div class="ctrl">
+  <div class="arrows">
+    <a class="wa-mini wa1" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.5.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.3.1.4.1.6-.1l.8-1c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.2Z"/></svg></a>
+    <button type="button" id="prev" aria-label="Anterior">←</button>
+    <button type="button" id="next" aria-label="Siguiente">→</button>
+  </div>
+  <div class="meter"><span id="count">01 / 08</span><span class="track"><i id="bar"></i></span><span class="hint" data-en="SCROLL OR DRAG">RUEDA O ARRASTRÁ</span></div>
+</div>
+</div>
+
+<!-- Video con sonido -->
+<div class="modal" id="vModal" role="dialog" aria-modal="true" aria-label="Video">
+  <div class="box vbox">
+    <button type="button" class="x" data-close aria-label="Cerrar">×</button>
+    <video id="vPlayer" controls playsinline></video>
+    <div class="vtext"><p class="kicker" id="vKicker"></p><h2 class="title" id="vTitle" style="font-size:34px"></h2><div id="vQuote"></div>
+      <div class="ctas"><a class="btn solid wa1" href="#" target="_blank" rel="noopener"><span data-en="I want mine">Quiero la mía</span> <span aria-hidden="true">→</span></a></div></div>
   </div>
 </div>
 
-<section>
-  <svg class="section-circuit" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="lineGrad1b" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4fc3f7"/>
-        <stop offset="55%" stop-color="#8b6ff5"/>
-        <stop offset="100%" stop-color="#d9a6e8"/>
-      </linearGradient>
-    </defs>
-    <path d="M 30 40 L 110 40 L 160 90 L 240 90" stroke="url(#lineGrad1b)"/>
-    <path d="M 1170 360 L 1090 360 L 1040 310 L 960 310" stroke="url(#lineGrad1b)"/>
-    <path d="M 1180 50 L 1100 50 L 1050 100" stroke="url(#lineGrad1b)"/>
-    <path d="M 20 350 L 100 350 L 150 300" stroke="url(#lineGrad1b)"/>
-    <circle cx="240" cy="90" r="4" fill="#4fc3f7"/>
-    <circle cx="960" cy="310" r="4" fill="#d9a6e8"/>
-    <circle cx="1050" cy="100" r="4" fill="#8b6ff5"/>
-    <circle cx="150" cy="300" r="4" fill="#d9a6e8"/>
-  </svg>
-  <div class="wrap hook-centered reveal">
-    <span class="eyebrow-dot" style="justify-content:center;">El problema real</span>
-    <h2>¿Tenés un emprendimiento y no estás posicionado online?</h2>
-    <p>Cada día, alguien busca lo que vos vendés y encuentra a otro en su lugar. Sin una página propia, tu negocio no tiene dónde mostrarse, y el cliente sigue de largo hacia la competencia. Tenemos una propuesta pensada para que eso deje de pasar.</p>
-    <div class="section-cta"><a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a></div>
+<!-- Preguntas frecuentes -->
+<div class="modal" id="fModal" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
+  <div class="box fbox">
+    <button type="button" class="x" data-close aria-label="Cerrar">×</button>
+    <h2 id="faqTitle" data-en="Frequently asked questions">Preguntas frecuentes</h2>
+    <details><summary data-en="How long does it take?">¿Cuánto tarda en estar lista?</summary><p data-en="Less than 48 hours from the moment you send us your business info (texts, photos and logo). If you don't have everything ready, we help you put it together.">Menos de 48 horas desde que nos pasás la información de tu negocio (textos, fotos y logo). Si no tenés todo listo, te ayudamos a armarlo.</p></details>
+    <details><summary data-en="Can I ask for changes?">¿Puedo pedir cambios?</summary><p data-en="Yes. Before publishing we adjust the design to your liking until it looks the way you imagined.">Sí. Antes de publicarla ajustamos el diseño a tu gusto, hasta que quede como la imaginás.</p></details>
+    <details><summary data-en="What does the price include?">¿Qué incluye el precio?</summary><p data-en="Custom design for your brand, domain registration and hosting, already paid for the first year, a mobile version and a direct button to your WhatsApp.">Diseño a medida de tu marca, registro de dominio y hosting, ya abonados por el primer año, versión adaptada a celulares y botón directo a tu WhatsApp.</p></details>
+    <details><summary data-en="Do I pay for the domain every year?">¿El dominio se paga todos los años?</summary><p data-en="Yes, the domain renews once a year. The first year is already included in the price of your website; from the second year on, the renewal is paid by the client.">Sí, el dominio se renueva una vez por año. El primer año ya está incluido en el precio de tu página; a partir del segundo año, la renovación queda a cargo del cliente.</p></details>
+    <details><summary data-en="How much does it cost?">¿Cuánto cuesta?</summary><p data-en="The landing page costs USD 300 and the landing page with an image gallery is USD 400.">La landing page cuesta $150.000 y la página con 2 secciones extra, $250.000. Son precios finales.</p></details>
+    <details><summary data-en="Do you work with businesses outside Argentina?">¿Trabajan con negocios de otras provincias?</summary><p data-en="Yes. The whole process is online and over WhatsApp, so we work with businesses anywhere.">Sí, trabajamos con emprendimientos de toda Argentina. Todo el proceso es online y por WhatsApp.</p></details>
+    <details><summary data-en="What if I want to update the website later?">¿Y si después quiero actualizar la web?</summary><p data-en="You can do it yourself, or add our monthly maintenance plan and we take care of updating prices, photos and content.">Podés hacerlo vos, o sumar el plan de mantenimiento mensual de $30.000 y nos encargamos de actualizar precios, fotos y contenido.</p></details>
+    <p class="more"><span data-en="We also offer AI-optimized CVs:">También optimizamos CVs con IA:</span> <a href="cvs.html" data-en="see the service">ver el servicio</a> · <a href="https://www.instagram.com/luminus_ia" target="_blank" rel="noopener">Instagram @luminus_ia</a></p>
   </div>
-</section>
-
-<section id="trabajos">
-  <div class="wrap">
-    <div style="text-align:center; max-width:680px; margin: 0 auto 40px;" class="reveal">
-      <span class="eyebrow-dot" style="display:flex; justify-content:center;">Trabajos reales</span>
-      <h2 style="font-size: clamp(1.8rem, 3.6vw, 2.6rem);">Páginas que ya están online</h2>
-      <p style="color:var(--muted); margin-top:16px;">Entrá y miralas funcionando. Así puede quedar la tuya.</p>
-    </div>
-    <div class="work-grid">
-      <a class="work-card reveal" href="https://www.verovende.com.ar" target="_blank" rel="noopener">
-        <img src="trabajo-verovende.jpg?v=20260927" alt="Página web de Vero Vende" loading="lazy">
-        <div class="work-body"><h3>Vero Vende</h3><p>Compra y venta de objetos · Rosario</p><span class="work-link">verovende.com.ar ↗</span></div>
-      </a>
-      <a class="work-card reveal" href="https://clementelavanderia.com.ar" target="_blank" rel="noopener">
-        <img src="trabajo-clemente.jpg?v=20260927" alt="Página web de Clemente Lavandería" loading="lazy">
-        <div class="work-body"><h3>Clemente Lavandería</h3><p>Lavandería y tintorería · Rosario</p><span class="work-link">clementelavanderia.com.ar ↗</span></div>
-      </a>
-      <a class="work-card reveal" href="https://jedisdelsur.com.ar" target="_blank" rel="noopener">
-        <img src="trabajo-jedisdelsur.jpg?v=20260927" alt="Página web de Jedis del Sur" loading="lazy">
-        <div class="work-body"><h3>Jedis del Sur</h3><p>Tienda online · Envíos a todo el país</p><span class="work-link">jedisdelsur.com.ar ↗</span></div>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section id="webs">
-  <svg class="section-circuit" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="lineGrad2" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4fc3f7"/>
-        <stop offset="55%" stop-color="#8b6ff5"/>
-        <stop offset="100%" stop-color="#d9a6e8"/>
-      </linearGradient>
-    </defs>
-    <path d="M 20 60 L 100 60 L 150 110 L 220 110" stroke="url(#lineGrad2)"/>
-    <path d="M 0 420 L 80 420 L 130 370 L 260 370 L 310 420" stroke="url(#lineGrad2)"/>
-    <path d="M 1180 90 L 1100 90 L 1050 140 L 960 140" stroke="url(#lineGrad2)"/>
-    <path d="M 1200 440 L 1120 440 L 1070 390 L 940 390" stroke="url(#lineGrad2)"/>
-    <path d="M 560 40 L 560 90 L 610 130" stroke="url(#lineGrad2)"/>
-    <path d="M 640 460 L 640 410 L 690 380" stroke="url(#lineGrad2)"/>
-    <circle cx="220" cy="110" r="4" fill="#4fc3f7"/>
-    <circle cx="310" cy="420" r="4" fill="#d9a6e8"/>
-    <circle cx="960" cy="140" r="4" fill="#8b6ff5"/>
-    <circle cx="940" cy="390" r="4" fill="#d9a6e8"/>
-    <circle cx="610" cy="130" r="4" fill="#4fc3f7"/>
-    <circle cx="690" cy="380" r="4" fill="#8b6ff5"/>
-  </svg>
-  <div class="wrap">
-    <div style="text-align:center; max-width:680px; margin: 0 auto 34px;" class="reveal">
-      <span class="eyebrow-dot" style="justify-content:center;">Nuestra propuesta</span>
-      <h2 style="font-size: clamp(1.8rem, 3.6vw, 2.6rem);">Páginas web para tu negocio o emprendimiento</h2>
-    </div>
-    <div class="pricing-inner">
-      <div class="price-card reveal tilt-el" data-tilt="8">
-        <h3>Sitio web a medida</h3>
-        <p class="tag">Ideal para negocios, emprendimientos y profesionales que quieren empezar a vender online.</p>
-        <div class="price-row">
-          <span class="price-old">$250.000</span>
-          <span class="price-group"><span class="price-new grad-text" data-en="$300">$150.000</span> <span class="price-final" data-en="USD">final</span></span>
-        </div>
-        <p class="price-label">Landing page</p>
-        <ul class="feature-list">
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <strong>Lista en menos de 48 horas</strong></li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Cambios a tu gusto hasta que quede como la imaginás</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Registro de dominio incluido</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Hosting incluido</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Diseño a medida de tu marca</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Adaptada a celulares y computadoras</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Botón directo a tu WhatsApp</li>
-        </ul>
-        <div class="maintenance">
-          <strong>¿Vas a necesitar hacer cambios más adelante?</strong> Ofrecemos un plan de mantenimiento mensual por $30.000 para actualizar precios, imágenes y contenido. Si preferís manejarlo vos, te entregamos el sitio listo para promocionar tu marca desde el primer día.
-        </div>
-        <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a>
-      </div>
-      <div class="price-card price-card--plus reveal tilt-el" data-tilt="8">
-        <span class="plan-badge">+2 secciones</span>
-        <h3>Página + Secciones</h3>
-        <p class="tag">Para negocios que necesitan mostrar más: tu página principal más 2 secciones propias, cada una con su enlace en el menú.</p>
-        <div class="price-row">
-          <span class="price-old">$300.000</span>
-          <span class="price-group"><span class="price-new grad-text" data-en="$400">$250.000</span> <span class="price-final" data-en="USD">final</span></span>
-        </div>
-        <p class="price-label">Landing page + 2 secciones extra</p>
-        <ul class="feature-list">
-          <li class="feature-plus"><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9a6e8" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg> <span><strong>2 secciones extra con su propio enlace en el menú</strong> (por ejemplo: Catálogo y Nosotros)</span></li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> <strong>Lista en menos de 48 horas</strong></li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Cambios a tu gusto hasta que quede como la imaginás</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Registro de dominio incluido</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Hosting incluido</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Diseño a medida de tu marca</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Adaptada a celulares y computadoras</li>
-          <li><svg class="check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg> Botón directo a tu WhatsApp</li>
-        </ul>
-        <div class="maintenance">
-          <strong>¿Vas a necesitar hacer cambios más adelante?</strong> Ofrecemos un plan de mantenimiento mensual por $30.000 para actualizar precios, imágenes y contenido. Si preferís manejarlo vos, te entregamos el sitio listo para promocionar tu marca desde el primer día.
-        </div>
-        <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20con%202%20secciones%20extra%20por%20%24250.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero la página + secciones</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="proceso">
-  <div class="wrap">
-    <div style="text-align:center; max-width:680px; margin: 0 auto 40px;" class="reveal">
-      <span class="eyebrow-dot" style="display:flex; justify-content:center;">Cómo trabajamos</span>
-      <h2 style="font-size: clamp(1.8rem, 3.6vw, 2.6rem);">Tu web online en 3 pasos</h2>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><span class="step-num">1</span><h3>Nos contás de tu negocio</h3><p>Por WhatsApp, en una charla corta: qué vendés, a quién le vendés y cómo te imaginás tu página.</p></div>
-      <div class="step reveal"><span class="step-num">2</span><h3>En menos de 48 hs ves tu web</h3><p>Te mostramos el diseño funcionando, con tu logo, tus colores, tus textos y tus fotos.</p></div>
-      <div class="step reveal"><span class="step-num">3</span><h3>Ajustamos y publicamos</h3><p>Hacemos los cambios que quieras hasta que te encante y la dejamos online con tu dominio.</p></div>
-    </div>
-    <div class="section-cta"><a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a></div>
-  </div>
-</section>
-
-<section id="testimonios">
-  <svg class="section-circuit" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="lineGrad5" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4fc3f7"/>
-        <stop offset="55%" stop-color="#8b6ff5"/>
-        <stop offset="100%" stop-color="#d9a6e8"/>
-      </linearGradient>
-    </defs>
-    <path d="M 0 70 L 80 70 L 130 120 L 200 120" stroke="url(#lineGrad5)"/>
-    <path d="M 1200 430 L 1120 430 L 1070 380 L 1000 380" stroke="url(#lineGrad5)"/>
-    <path d="M 1190 60 L 1110 60 L 1060 110" stroke="url(#lineGrad5)"/>
-    <path d="M 10 440 L 90 440 L 140 390" stroke="url(#lineGrad5)"/>
-    <circle cx="200" cy="120" r="4" fill="#4fc3f7"/>
-    <circle cx="1000" cy="380" r="4" fill="#d9a6e8"/>
-    <circle cx="1060" cy="110" r="4" fill="#8b6ff5"/>
-    <circle cx="140" cy="390" r="4" fill="#d9a6e8"/>
-  </svg>
-  <div class="wrap">
-    <div style="text-align:center; max-width:640px; margin: 0 auto 44px;" class="reveal">
-      <span class="eyebrow-dot" style="justify-content:center;">Clientes reales</span>
-      <h2 style="font-size: clamp(1.8rem, 3.6vw, 2.6rem);">Emprendimientos que ya dieron el salto</h2>
-    </div>
-  </div>
-  <div class="wrap carousel-wrap">
-    <div class="carousel" id="carousel">
-      <div class="test-card reveal">
-        <div class="video-frame">
-          <video src="testimonio-verovende.mp4?v=20260927" poster="poster-verovende.jpg?v=20260927" controls playsinline preload="metadata"></video>
-          <div class="play-badge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="rgba(7,6,15,0.55)" stroke="url(#lineGrad5)" stroke-width="1.5"/><path d="M26 21 L45 32 L26 43 Z" fill="#f4f2fb"/></svg></div>
-        </div>
-        <div class="test-quote">
-          <p class="name">Verónica · Vero Vende, Rosario</p>
-          <p>"¡Muchas gracias Luminus! La página quedó hermosa, tal cual la imaginábamos. Ahora nuestros clientes ven todo el catálogo desde el celular y nos escriben directo por WhatsApp."</p>
-        </div>
-      </div>
-      <div class="test-card reveal">
-        <div class="video-frame">
-          <video src="testimonio-clemente.mp4?v=20260927" poster="poster-clemente.jpg?v=20260927" controls playsinline preload="metadata"></video>
-          <div class="play-badge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="rgba(7,6,15,0.55)" stroke="url(#lineGrad5)" stroke-width="1.5"/><path d="M26 21 L45 32 L26 43 Z" fill="#f4f2fb"/></svg></div>
-        </div>
-        <div class="test-quote">
-          <p class="name">Cristian · Clemente Lavandería, Rosario</p>
-          <p>"Súper agradecido con el trabajo. La web quedó clara y profesional, y ahora los clientes nos encuentran en internet y nos consultan sin vueltas."</p>
-        </div>
-      </div>
-      <div class="test-card reveal">
-        <div class="video-frame">
-          <video src="assets/testimonio1.mp4?v=20260919" poster="assets/poster1.jpg?v=20260919" controls playsinline preload="metadata"></video>
-          <div class="play-badge"><svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="rgba(7,6,15,0.55)" stroke="url(#lineGrad5)" stroke-width="1.5"/><path d="M26 21 L45 32 L26 43 Z" fill="#f4f2fb"/></svg></div>
-        </div>
-        <div class="test-quote">
-          <p class="name">Alejandro · Jedis del Sur</p>
-          <p>"Tenía un negocio de importaciones pero me hacía falta una web. Vi la oferta, me pareció bastante accesible, y gracias a eso ya estoy vendiendo en todo el país."</p>
-        </div>
-      </div>
-    </div>
-    <div class="carousel-nav">
-      <button onclick="scrollCarousel(-1)" aria-label="Anterior">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-      </button>
-      <button onclick="scrollCarousel(1)" aria-label="Siguiente">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="section-cta"><a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero una web como estas</a></div>
-</section>
-
-<section id="faq">
-  <div class="wrap">
-    <div style="text-align:center; max-width:680px; margin: 0 auto 36px;" class="reveal">
-      <span class="eyebrow-dot" style="display:flex; justify-content:center;">Preguntas frecuentes</span>
-      <h2 style="font-size: clamp(1.8rem, 3.6vw, 2.6rem);">Lo que nos preguntan antes de empezar</h2>
-    </div>
-    <div class="faq-list">
-      <details class="reveal"><summary>¿Cuánto tarda en estar lista?</summary><p>Menos de 48 horas desde que nos pasás la información de tu negocio (textos, fotos y logo). Si no tenés todo listo, te ayudamos a armarlo.</p></details>
-      <details class="reveal"><summary>¿Puedo pedir cambios?</summary><p>Sí. Antes de publicarla ajustamos el diseño a tu gusto, hasta que quede como la imaginás.</p></details>
-      <details class="reveal"><summary>¿Qué incluye el precio?</summary><p>Diseño a medida de tu marca, registro de dominio, hosting, versión adaptada a celulares y botón directo a tu WhatsApp.</p></details>
-      <details class="reveal"><summary>¿El dominio se paga todos los años?</summary><p>Sí, el dominio se renueva una vez por año. El primer año ya está incluido en el precio de tu página; a partir del segundo año, la renovación queda a cargo del cliente.</p></details>
-      <details class="reveal"><summary>¿Cómo se paga?</summary><p>La landing page cuesta $150.000 y la página con 2 secciones extra, $250.000.</p></details>
-      <details class="reveal"><summary>¿Trabajan con negocios de otras provincias?</summary><p>Sí, trabajamos con emprendimientos de toda Argentina. Todo el proceso es online y por WhatsApp.</p></details>
-      <details class="reveal"><summary>¿Y si después quiero actualizar la web?</summary><p>Podés hacerlo vos, o sumar el plan de mantenimiento mensual de $30.000 y nos encargamos de actualizar precios, fotos y contenido.</p></details>
-    </div>
-    <div class="section-cta"><a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a></div>
-  </div>
-</section>
-
-<section id="contacto">
-  <svg class="section-circuit" viewBox="0 0 1200 500" preserveAspectRatio="xMidYMid slice">
-    <defs>
-      <linearGradient id="lineGrad4" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#4fc3f7"/>
-        <stop offset="55%" stop-color="#8b6ff5"/>
-        <stop offset="100%" stop-color="#d9a6e8"/>
-      </linearGradient>
-    </defs>
-    <path d="M 20 400 L 100 400 L 150 350 L 230 350" stroke="url(#lineGrad4)"/>
-    <path d="M 1180 80 L 1100 80 L 1050 130 L 970 130" stroke="url(#lineGrad4)"/>
-    <path d="M 0 100 L 70 100 L 120 150" stroke="url(#lineGrad4)"/>
-    <path d="M 1200 380 L 1130 380 L 1080 430" stroke="url(#lineGrad4)"/>
-    <circle cx="230" cy="350" r="4" fill="#d9a6e8"/>
-    <circle cx="970" cy="130" r="4" fill="#4fc3f7"/>
-    <circle cx="120" cy="150" r="4" fill="#8b6ff5"/>
-    <circle cx="1080" cy="430" r="4" fill="#d9a6e8"/>
-  </svg>
-  <div class="wrap">
-    <div class="contact-inner reveal">
-      <div class="contact-info">
-        <span class="eyebrow-dot" style="display:flex;">Hablemos</span>
-        <h2>Alejandro Carol</h2>
-        <ul class="contact-list">
-          <li>
-            <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4fc3f7" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-            <div><p class="label">Ubicación</p><p class="value">Rosario, Santa Fe</p></div>
-          </li>
-          <li>
-            <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8b6ff5" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
-            <div><p class="label">WhatsApp</p><p class="value">+54 9 3416 51 4065</p></div>
-          </li>
-          <li>
-            <div class="ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d9a6e8" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-            <div><p class="label">Horario de atención</p><p class="value">Lunes a viernes, 8:30 a 17:00 hs</p></div>
-          </li>
-        </ul>
-      </div>
-      <div class="contact-cta">
-        <h3>Empecemos tu página web</h3>
-        <p>Contanos de tu negocio y en menos de 48 horas tenés tu página web lista.</p>
-        <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="btn-primary" target="_blank" rel="noopener">Quiero mi página web</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <a href="#inicio" class="brand"><img src="assets/logo-badge.png?v=20260919" alt="Luminus"></a>
-  <p>Luminus Agencia IA · Rosario, Santa Fe · Páginas web para emprendimientos de toda Argentina</p>
-  <p class="footer-cv">¿Querés conseguir más entrevistas? Conocé nuestro servicio de <a href="cvs.html">CVs y LinkedIn con IA</a>.</p>
-  <a href="https://www.instagram.com/luminus_ia?igsi=MXFsM3Y4dXhvYzljaw==" class="social-ico" target="_blank" rel="noopener" aria-label="Seguinos en Instagram">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
-  </a>
-</footer>
-
-<div class="float-stack">
-  <a href="https://wa.me/5493416514065?text=Hola%2C%20Alejandro.%20Vi%20la%20propuesta%20de%20Luminus%20para%20crear%20una%20p%C3%A1gina%20web%20por%20%24150.000%20y%20quiero%20conocer%20c%C3%B3mo%20ser%C3%ADa%20para%20mi%20negocio." class="wa-float" target="_blank" rel="noopener">
-    <div class="ring"></div>
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="#06170d"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h0a7.94 7.94 0 0 0 5.55-13.58zM12.05 18.4h0a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.44-.16-.25a6.6 6.6 0 1 1 5.6 3.1zm3.6-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.61.77-.23.15-.42.05a5.4 5.4 0 0 1-1.6-.98 5.98 5.98 0 0 1-1.1-1.37c-.12-.2 0-.3.09-.4s.2-.23.29-.35a1.3 1.3 0 0 0 .2-.33.37.37 0 0 0 0-.35c-.05-.1-.44-1.06-.6-1.45-.16-.38-.32-.33-.44-.34h-.38a.72.72 0 0 0-.52.24 2.18 2.18 0 0 0-.68 1.62 3.8 3.8 0 0 0 .8 2 8.7 8.7 0 0 0 3.32 2.94c.46.2.83.32 1.11.4a2.67 2.67 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.65 1.65 0 0 0 .11-.93c-.04-.09-.17-.14-.36-.24z"/></svg>
-    <span>Quiero mi web</span>
-  </a>
 </div>
 
-<script>
-(function(){
-  "use strict";
-  document.documentElement.classList.remove('no-js');
-
-  function safe(fn, name){
-    try{ fn(); } catch(err){ console.warn('[luminus]', name, 'failed:', err); }
-  }
-
-  /* ---------- preloader ---------- */
-  safe(function(){
-    var pre = document.getElementById('preloader');
-    if(!pre) return;
-    if(sessionStorage.getItem('luminusVisited')){
-      pre.classList.add('skip');
-    } else {
-      try{ sessionStorage.setItem('luminusVisited','1'); }catch(e){}
-      setTimeout(function(){ pre.classList.add('skip'); }, 2200);
-    }
-  }, 'preloader');
-
-  /* ---------- carousel nav ---------- */
-  window.scrollCarousel = function(dir){
-    var el = document.getElementById('carousel');
-    if(!el) return;
-    var card = el.querySelector('.test-card');
-    var cardWidth = (card ? card.offsetWidth : 340) + 26;
-    el.scrollBy({ left: dir * cardWidth, behavior: 'smooth' });
-  };
-
-  /* ---------- reveal on scroll, with safety timeout ---------- */
-  safe(function(){
-    var els = document.querySelectorAll('.reveal');
-    if(!('IntersectionObserver' in window)){
-      els.forEach(function(el){ el.classList.add('in-view'); });
-      return;
-    }
-    var observer = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if(entry.isIntersecting){
-          entry.target.classList.add('in-view');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
-    els.forEach(function(el){ observer.observe(el); });
-    // safety net: never leave content invisible if something above misfires
-    setTimeout(function(){
-      document.querySelectorAll('.reveal:not(.in-view)').forEach(function(el){
-        el.classList.add('in-view');
-      });
-    }, 4000);
-  }, 'reveal-observer');
-
-  /* ---------- scroll progress + header shadow ---------- */
-  safe(function(){
-    var progressBar = document.getElementById('scrollProgress');
-    var header = document.getElementById('siteHeader');
-    window.addEventListener('scroll', function(){
-      var h = document.documentElement;
-      var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
-      if (progressBar) progressBar.style.width = scrolled + '%';
-      if (header) header.classList.toggle('scrolled', h.scrollTop > 10);
-    }, { passive: true });
-  }, 'scroll-progress');
-
-  /* ---------- mobile nav ---------- */
-  safe(function(){
-    var navToggle = document.getElementById('navToggle');
-    var mobileNav = document.getElementById('mobileNav');
-    var navScrim = document.getElementById('navScrim');
-    if(!navToggle) return;
-    function closeMobileNav(){
-      navToggle.classList.remove('open');
-      navToggle.setAttribute('aria-expanded', 'false');
-      mobileNav.classList.remove('open');
-      navScrim.classList.remove('open');
-    }
-    navToggle.addEventListener('click', function(){
-      var isOpen = mobileNav.classList.toggle('open');
-      navToggle.classList.toggle('open', isOpen);
-      navToggle.setAttribute('aria-expanded', String(isOpen));
-      navScrim.classList.toggle('open', isOpen);
-    });
-    navScrim.addEventListener('click', closeMobileNav);
-    mobileNav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', closeMobileNav); });
-  }, 'mobile-nav');
-
-  /* ---------- hero cursor spotlight ---------- */
-  safe(function(){
-    var hero = document.getElementById('inicio');
-    var spotlight = document.getElementById('heroSpotlight');
-    if (hero && spotlight && window.matchMedia('(hover: hover)').matches) {
-      hero.addEventListener('mousemove', function(e){
-        var rect = hero.getBoundingClientRect();
-        spotlight.style.setProperty('--x', (e.clientX - rect.left) + 'px');
-        spotlight.style.setProperty('--y', (e.clientY - rect.top) + 'px');
-      });
-    }
-  }, 'hero-spotlight');
-
-  /* ---------- custom cursor dot + ring (fine pointer, no reduced motion) ---------- */
-  safe(function(){
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if(reduce || !fine) return;
-    var dot = document.getElementById('cursorDot');
-    var ring = document.getElementById('cursorRing');
-    if(!dot || !ring) return;
-    var rx = 0, ry = 0, mx = 0, my = 0, started = false;
-    window.addEventListener('mousemove', function(e){
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px'; dot.style.top = my + 'px';
-      if(!started){ rx = mx; ry = my; started = true; document.body.classList.add('cursor-ready'); }
-    });
-    function loop(){
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
-      requestAnimationFrame(loop);
-    }
-    requestAnimationFrame(loop);
-    document.querySelectorAll('a, button, .tilt-el').forEach(function(el){
-      el.addEventListener('mouseenter', function(){ ring.classList.add('hovering'); });
-      el.addEventListener('mouseleave', function(){ ring.classList.remove('hovering'); });
-    });
-  }, 'custom-cursor');
-
-  /* ---------- scroll-driven parallax layers ---------- */
-  safe(function(){
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(reduce) return;
-    var els = Array.prototype.slice.call(document.querySelectorAll('.parallax-el'));
-    if(!els.length) return;
-    var ticking = false;
-    function update(){
-      var y = window.scrollY || window.pageYOffset;
-      els.forEach(function(el){
-        var depth = parseFloat(el.getAttribute('data-depth')) || 0;
-        el.style.transform = 'translate3d(0,' + (y * depth * -1) + 'px,0)';
-      });
-      ticking = false;
-    }
-    window.addEventListener('scroll', function(){
-      if(!ticking){ requestAnimationFrame(update); ticking = true; }
-    }, { passive: true });
-    update();
-  }, 'parallax');
-
-  /* ---------- 3D tilt on pointer for cards / mockups ---------- */
-  safe(function(){
-    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    if(reduce || !fine) return;
-    document.querySelectorAll('.tilt-el').forEach(function(el){
-      var maxTilt = parseFloat(el.getAttribute('data-tilt')) || 8;
-      el.style.transition = 'transform 0.15s ease-out';
-      el.addEventListener('mousemove', function(e){
-        var r = el.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        var baseRotate = el.classList.contains('cv-mock') ? 0 : 0;
-        el.style.transform = 'perspective(900px) rotateX(' + (-py * maxTilt) + 'deg) rotateY(' + (px * maxTilt) + 'deg)';
-      });
-      el.addEventListener('mouseleave', function(){
-        el.style.transition = 'transform 0.5s ease';
-        el.style.transform = '';
-      });
-      el.addEventListener('mouseenter', function(){
-        el.style.transition = 'transform 0.15s ease-out';
-      });
-    });
-  }, 'tilt');
-
-  /* ---------- video play badge toggling ---------- */
-  safe(function(){
-    document.querySelectorAll('.video-frame').forEach(function(frame){
-      var video = frame.querySelector('video');
-      if(!video) return;
-      video.addEventListener('play', function(){ frame.classList.add('playing'); });
-      video.addEventListener('pause', function(){ frame.classList.remove('playing'); });
-      video.addEventListener('ended', function(){ frame.classList.remove('playing'); });
-    });
-  }, 'video-badges');
-
-  /* ---------- Meta Pixel: evento "Contact" en cada botón de WhatsApp ---------- */
-  safe(function(){
-    if (typeof fbq !== 'undefined') {
-      document.querySelectorAll('a[href*="wa.me"]').forEach(function(link){
-        link.addEventListener('click', function(){ fbq('track', 'Contact'); });
-      });
-    }
-  }, 'pixel-contact-events');
-})();
-</script>
-
+<div class="cur-ring" id="curRing"></div><div class="cur-dot" id="curDot"></div>
 
 <script>
-/* ===== Formulario de la portada: envía la consulta a luminusiaros@gmail.com (FormSubmit) ===== */
 (function(){
-  var f = document.getElementById('leadForm'); if(!f) return;
-  function T(es, en){ return document.documentElement.lang === 'en' ? en : es; }
-  var st = document.getElementById('lfStatus'), btn = f.querySelector('.lf-btn');
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var bad = false;
-    f.querySelectorAll('[required]').forEach(function(el){
-      var ok = el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
-      el.classList.toggle('lf-invalid', !ok); if(!ok) bad = true;
-    });
-    if (bad){ st.className = 'lf-status err'; st.textContent = T('Completá tus datos y elegí un servicio.', 'Please fill in your details and choose a service.'); return; }
-    btn.disabled = true; st.className = 'lf-status'; st.textContent = T('Enviando…', 'Sending…');
-    fetch('https://formsubmit.co/ajax/luminusiaros@gmail.com', { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
-      .then(function(r){ return r.json().then(function(d){ if(!r.ok || d.success === 'false' || d.success === false) throw 0; }); })
-      .then(function(){ f.reset(); st.className = 'lf-status ok'; st.textContent = T('¡Gracias! Recibimos tu consulta y te contactamos a la brevedad.', 'Thank you! We received your inquiry and will get back to you shortly.'); })
-      .catch(function(){ st.className = 'lf-status err'; st.innerHTML = T('No se pudo enviar. Escribinos por ', 'We couldn\'t send it. Message us on ') + '<a href="https://wa.me/5493416514065" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">WhatsApp</a>.'; })
-      .then(function(){ btn.disabled = false; });
+"use strict";
+var WA = 'https://wa.me/5493416514065?text=';
+var MSG = {
+  es1: 'Hola, Alejandro. Vi la propuesta de Luminus para crear una página web por $150.000 y quiero conocer cómo sería para mi negocio.',
+  es2: 'Hola, Alejandro. Vi la propuesta de Luminus para crear una página web con 2 secciones extra por $250.000 y quiero conocer cómo sería para mi negocio.',
+  en1: "Hi Alejandro! I saw Luminus' offer for a landing page website for USD 300 and I'd like to know how it would work for my business.",
+  en2: "Hi Alejandro! I saw Luminus' offer for a landing page with an image gallery for USD 400 and I'd like to know how it would work for my business."
+};
+var VIDEOS = [
+  {src:'testimonio-verovende.mp4?v=20260927', poster:'poster-verovende.jpg?v=20261217', slide:4},
+  {src:'testimonio-clemente.mp4?v=20260927', poster:'poster-clemente.jpg?v=20261217', slide:5},
+  {src:'assets/testimonio1.mp4?v=20260919', poster:'assets/poster1.jpg?v=20261217', slide:6}
+];
+var HASH = {inicio:0, precio:1, proceso:3, trabajos:4, contacto:7};
+var HASH_OF = ['inicio','precio','precio','proceso','trabajos','trabajos','trabajos','contacto'];
+
+var $ = function(s, r){ return (r||document).querySelector(s); };
+var $$ = function(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); };
+var cards = $$('.card'), infos = $$('.slide-info'), N = cards.length;
+var mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+var lang = 'es';
+var pos = 0, target = 0, vel = 0, active = -1, idleT = null, drag = null, moved = false;
+
+function store(k, v){ try{ if(v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); }catch(e){ return null; } }
+
+/* ---------- idioma ---------- */
+function setLang(l){
+  lang = l; document.documentElement.lang = l;
+  $$('[data-en]').forEach(function(el){ if(el.dataset.es === undefined) el.dataset.es = el.textContent; el.textContent = l === 'en' ? el.dataset.en : el.dataset.es; });
+  $$('[data-en-html]').forEach(function(el){ if(el.dataset.esHtml === undefined) el.dataset.esHtml = el.innerHTML; el.innerHTML = l === 'en' ? el.dataset.enHtml : el.dataset.esHtml; });
+  $$('[data-en-ph]').forEach(function(el){ if(el.dataset.esPh === undefined) el.dataset.esPh = el.placeholder; el.placeholder = l === 'en' ? el.dataset.enPh : el.dataset.esPh; });
+  $$('[data-en-value]').forEach(function(el){ if(el.dataset.esValue === undefined) el.dataset.esValue = el.value; el.value = l === 'en' ? el.dataset.enValue : el.dataset.esValue; });
+  $$('.wa1').forEach(function(a){ a.href = WA + encodeURIComponent(l === 'en' ? MSG.en1 : MSG.es1); });
+  $$('.wa2').forEach(function(a){ a.href = WA + encodeURIComponent(l === 'en' ? MSG.en2 : MSG.es2); });
+  $$('.lang button').forEach(function(b){ b.classList.toggle('on', b.dataset.lang === l); });
+  document.title = l === 'en' ? 'Luminus — Your professional website, ready in 48 hours' : 'Luminus — Tu página web profesional lista en 48 horas | Toda Argentina';
+}
+$$('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); store('lm-lang', b.dataset.lang); }); });
+var qs = new URLSearchParams(location.search).get('lang');
+setLang(qs === 'en' || qs === 'es' ? qs : (store('lm-lang') === 'en' ? 'en' : 'es'));
+
+/* ---------- navegación ---------- */
+function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+function go(i){ target = clamp(Math.round(i), 0, N - 1); }
+function snap(){ clearTimeout(idleT); idleT = setTimeout(function(){ go(target); }, 170); }
+function inScrollable(el){ return el && el.closest && el.closest('.slide-info.is-active, .modal, input, select, textarea'); }
+
+window.addEventListener('wheel', function(e){
+  if ($('.modal.open')) return;
+  var sc = inScrollable(e.target);
+  if (sc && sc.classList && sc.classList.contains('slide-info') && sc.scrollHeight > sc.clientHeight + 2) return;
+  if (sc && !(sc.classList && sc.classList.contains('slide-info'))) return;
+  var d = Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+  if (e.deltaMode === 1) d *= 30;
+  target = clamp(target + d * 0.0024, -0.3, N - 0.7); snap();
+}, {passive:true});
+
+window.addEventListener('pointerdown', function(e){
+  if ($('.modal.open') || e.button > 0) return;
+  if (e.target.closest('a, button:not(.card), input, select, textarea, label, .slide-info.is-active .lead')) return;
+  drag = {x:e.clientX, y:e.clientY, t:target}; moved = false;
+});
+window.addEventListener('pointermove', function(e){
+  moveCursor(e);
+  if (!drag) return;
+  var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (!moved && Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10 && e.pointerType === 'touch'){ drag = null; return; }
+  if (Math.abs(dx) > 6) moved = true;
+  var k = window.innerWidth < 900 ? 0.0075 : 0.0042;
+  target = clamp(drag.t - dx * k, -0.3, N - 0.7);
+});
+function endDrag(){ if (!drag) return; drag = null; go(target); setTimeout(function(){ moved = false; }, 0); }
+window.addEventListener('pointerup', endDrag); window.addEventListener('pointercancel', endDrag);
+
+document.addEventListener('keydown', function(e){
+  if (e.target.closest && e.target.closest('input, select, textarea')) return;
+  if (e.key === 'Escape') closeModals();
+  if ($('.modal.open')) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown'){ go(active + 1); e.preventDefault(); }
+  if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ go(active - 1); e.preventDefault(); }
+});
+$('#prev').addEventListener('click', function(){ go(active - 1); });
+$('#next').addEventListener('click', function(){ go(active + 1); });
+$$('[data-go]').forEach(function(b){ b.addEventListener('click', function(e){ e.preventDefault(); go(+b.dataset.go); }); });
+
+cards.forEach(function(c, i){
+  c.addEventListener('click', function(){
+    if (moved) return;
+    if (i !== active){ go(i); return; }
+    if (c.dataset.video !== undefined) openVideo(+c.dataset.video);
+    else if (c.dataset.wa) { var a = $('.wa' + c.dataset.wa); if (a) a.click(); }
   });
-  f.querySelectorAll('input,select,textarea').forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('lf-invalid'); }); el.addEventListener('change', function(){ el.classList.remove('lf-invalid'); }); });
+  c.addEventListener('pointerenter', function(){ hoverCard = i; ringState(); });
+  c.addEventListener('pointerleave', function(){ hoverCard = -1; ringState(); });
+});
+
+/* ---------- cursor ---------- */
+var fine = window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+var mx = -100, my = -100, rx = -100, ry = -100, hoverCard = -1;
+var dot = $('#curDot'), ring = $('#curRing');
+if (fine) document.body.classList.add('has-cursor');
+function moveCursor(e){ if (!fine) return; mx = e.clientX; my = e.clientY; dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)'; }
+function ringState(){
+  var on = hoverCard >= 0; ring.classList.toggle('big', on);
+  var c = cards[hoverCard];
+  ring.textContent = !on ? '' : hoverCard !== active ? (lang === 'en' ? 'VIEW' : 'VER') : (c.dataset.video !== undefined ? 'PLAY' : (c.dataset.wa ? 'WHATSAPP' : ''));
+}
+
+/* ---------- videos en las tarjetas ---------- */
+function syncVideos(){
+  cards.forEach(function(c, i){
+    var v = c.querySelector('video'); if (!v) return;
+    var near = Math.abs(i - pos) < 0.6 && !mq.matches;
+    if (near){
+      if (!v.src) v.src = v.dataset.src;
+      if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      c.querySelector('.poster').style.opacity = 0;
+    } else if (!v.paused) v.pause();
+  });
+}
+
+/* ---------- modales ---------- */
+var vModal = $('#vModal'), vPlayer = $('#vPlayer');
+function openVideo(k){
+  var info = infos[VIDEOS[k].slide];
+  $('#vKicker').textContent = info.querySelector('.kicker').textContent;
+  $('#vTitle').textContent = info.querySelector('.title').textContent;
+  $('#vQuote').innerHTML = info.querySelector('.quote').outerHTML;
+  vPlayer.poster = VIDEOS[k].poster; vPlayer.src = VIDEOS[k].src; vPlayer.muted = false;
+  vModal.classList.add('open');
+  var p = vPlayer.play(); if (p && p.catch) p.catch(function(){});
+}
+$$('[data-video-open]').forEach(function(b){ b.addEventListener('click', function(){ openVideo(+b.dataset.videoOpen); }); });
+$('#faqBtn').addEventListener('click', function(){ $('#fModal').classList.add('open'); });
+function closeModals(){ $$('.modal').forEach(function(m){ m.classList.remove('open'); }); vPlayer.pause(); }
+$$('.modal').forEach(function(m){ m.addEventListener('click', function(e){ if (e.target === m || e.target.closest('[data-close]')) closeModals(); }); });
+
+/* ---------- 3D: posiciones ---------- */
+function layout(){
+  var w = window.innerWidth, h = window.innerHeight, mobile = w < 900;
+  var ch = mobile ? Math.min(h * 0.32, 300) : Math.min(h * 0.62, 560);
+  var cw = Math.round(ch * 0.52);
+  if (mobile){
+    var topH = document.querySelector('.top').offsetHeight, ct = topH + 8 + ch / 2;
+    document.documentElement.style.setProperty('--ring-top', Math.round(ct) + 'px');
+    document.documentElement.style.setProperty('--info-max', Math.round(h - (ct + ch / 2) - 6) + 'px');
+  }
+  document.documentElement.style.setProperty('--ch', Math.round(ch) + 'px');
+  document.documentElement.style.setProperty('--cw', cw + 'px');
+  return {R: mobile ? 620 : 1150, step: mobile ? 30 : 19, mobile: mobile};
+}
+var L = layout();
+window.addEventListener('resize', function(){ L = layout(); });
+
+function place(){
+  var tilt = clamp(vel * -320, -14, 14);
+  for (var i = 0; i < N; i++){
+    var d = i - pos, a = d * L.step, rad = a * Math.PI / 180;
+    var x = Math.sin(rad) * L.R, z = (Math.cos(rad) - 1) * L.R - Math.abs(d) * 60, y = Math.abs(d) * 14;
+    var op = d < 0 ? clamp(1 - (-d) * (L.mobile ? 0.6 : 0.85), 0, 1) : clamp(1 - (d - (L.mobile ? 1.2 : 2.2)) * 0.8, 0, 1);
+    var c = cards[i];
+    c.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,' + z.toFixed(1) + 'px) rotateY(' + (-a).toFixed(2) + 'deg) skewX(' + tilt.toFixed(2) + 'deg)';
+    c.style.opacity = op.toFixed(3);
+    c.style.filter = 'brightness(' + (1 - Math.min(Math.abs(d), 2) * 0.28).toFixed(3) + ')';
+    c.style.visibility = op <= 0 ? 'hidden' : 'visible';
+    c.style.zIndex = String(100 - Math.round(Math.abs(d) * 10));
+  }
+  var ai = clamp(Math.round(pos), 0, N - 1);
+  if (ai !== active) setActive(ai);
+  $('#bar').style.width = (clamp(pos, 0, N - 1) / (N - 1) * 100).toFixed(1) + '%';
+}
+function setActive(ai){
+  active = ai;
+  infos.forEach(function(s, i){ s.classList.toggle('is-active', i === ai); s.setAttribute('aria-hidden', i === ai ? 'false' : 'true'); });
+  cards.forEach(function(c, i){ c.classList.toggle('is-active', i === ai); });
+  document.body.classList.toggle('is-contact', ai === N - 1);
+  $('#count').textContent = String(ai + 1).padStart(2, '0') + ' / ' + String(N).padStart(2, '0');
+  $$('.nav button[data-go]').forEach(function(b){ b.classList.toggle('on', HASH_OF[ai] === HASH_OF[+b.dataset.go]); });
+  try { history.replaceState(null, '', location.pathname + location.search + '#' + HASH_OF[ai]); } catch(e) {}
+  ringState();
+}
+
+/* ---------- fondo: túnel de luz ---------- */
+var cv = $('#bg'), ctx = cv.getContext('2d'), stars = [];
+for (var s = 0; s < 650; s++) stars.push([(Math.random() - .5) * 2, (Math.random() - .5) * 2, Math.random(), Math.random()]);
+var W = 0, H = 0, drawnStill = false;
+function drawBg(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2), w = window.innerWidth, h = window.innerHeight;
+  if (w !== W || h !== H){ W = w; H = h; cv.width = w * dpr; cv.height = h * dpr; drawnStill = false; }
+  if (mq.matches && drawnStill) return;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = mq.matches ? '#050507' : 'rgba(5,5,7,0.36)'; ctx.fillRect(0, 0, W, H);
+  var speed = mq.matches ? 0 : 0.0016 + Math.min(Math.abs(vel) * 0.12, 0.05), dir = vel < 0 ? -1 : 1;
+  var cx = W * (L.mobile ? 0.5 : 0.66) + (rx - W / 2) * 0.03, cy = H * (L.mobile ? 0.33 : 0.47) + (ry - H / 2) * 0.03, F = Math.max(W, H) * 0.15;
+  ctx.globalCompositeOperation = 'lighter';
+  for (var i = 0; i < stars.length; i++){
+    var p = stars[i], z0 = p[2];
+    p[2] -= speed * dir;
+    if (p[2] < 0.02){ p[2] = 1; p[0] = (Math.random() - .5) * 2; p[1] = (Math.random() - .5) * 2; z0 = 1; }
+    if (p[2] > 1){ p[2] = 0.03; z0 = 0.03; }
+    var x = cx + p[0] / p[2] * F, y = cy + p[1] / p[2] * F, px = cx + p[0] / z0 * F, py = cy + p[1] / z0 * F;
+    var a = Math.min(1, (1 - p[2]) * 0.9);
+    ctx.strokeStyle = 'hsla(' + (235 + p[3] * 70) + ',90%,72%,' + a.toFixed(3) + ')';
+    ctx.lineWidth = (1 - p[2]) * 1.8 + 0.3;
+    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(x + 0.6, y + 0.6); ctx.stroke();
+  }
+  var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) * 0.6);
+  g.addColorStop(0, 'rgba(120,100,255,0.05)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.globalCompositeOperation = 'source-over';
+  drawnStill = true;
+}
+
+/* ---------- bucle ---------- */
+var start = HASH[(location.hash || '').slice(1)];
+if (start !== undefined){ pos = target = start; }
+function frame(){
+  var k = mq.matches ? 1 : 0.085, np = pos + (target - pos) * k;
+  vel = np - pos; pos = Math.abs(target - np) < 0.0005 ? target : np;
+  if (fine){ rx += (mx - rx) * 0.18; ry += (my - ry) * 0.18; ring.style.transform = 'translate(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px)'; }
+  place(); syncVideos(); drawBg();
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* ---------- formulario (FormSubmit → luminusiaros@gmail.com) ---------- */
+var f = $('#leadForm'), st = $('#lfStatus'), fbtn = f.querySelector('.lf-btn');
+function T(es, en){ return lang === 'en' ? en : es; }
+f.addEventListener('submit', function(e){
+  e.preventDefault();
+  var bad = false;
+  $$('[required]', f).forEach(function(el){
+    var ok = el.value.trim() !== '' && (el.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(el.value.trim()));
+    el.classList.toggle('lf-invalid', !ok); if (!ok) bad = true;
+  });
+  if (bad){ st.className = 'lf-status err'; st.textContent = T('Completá tus datos y elegí un servicio.', 'Please fill in your details and choose a service.'); return; }
+  fbtn.disabled = true; st.className = 'lf-status'; st.textContent = T('Enviando…', 'Sending…');
+  fetch('https://formsubmit.co/ajax/luminusiaros@gmail.com', {method:'POST', headers:{'Accept':'application/json'}, body:new FormData(f)})
+    .then(function(r){ return r.json().then(function(d){ if (!r.ok || d.success === 'false' || d.success === false) throw 0; }); })
+    .then(function(){ f.reset(); st.className = 'lf-status ok'; st.textContent = T('¡Enviado! Recibimos tu consulta y te contactamos a la brevedad.', 'Sent! We received your inquiry and will get back to you shortly.'); if (typeof fbq !== 'undefined') fbq('track', 'Lead'); })
+    .catch(function(){ st.className = 'lf-status err'; st.innerHTML = T('No se pudo enviar. Escribinos por ', "We couldn't send it. Message us on ") + '<a href="https://wa.me/5493416514065" target="_blank" rel="noopener">WhatsApp</a>.'; })
+    .then(function(){ fbtn.disabled = false; });
+});
+$$('input,select,textarea', f).forEach(function(el){ el.addEventListener('input', function(){ el.classList.remove('lf-invalid'); }); el.addEventListener('change', function(){ el.classList.remove('lf-invalid'); }); });
+
+/* ---------- Meta Pixel: evento Contact en cada botón de WhatsApp ---------- */
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
+  if (a && typeof fbq !== 'undefined') fbq('track', 'Contact');
+});
 })();
 </script>
-
-<script>
-/* ===== Traducción ES / EN (textos escritos a mano, precios en USD para clientes del exterior) =====
-   - Botones ES / EN arriba a la derecha. La elección queda guardada en el navegador.
-   - Link directo en inglés: https://www.luminusia.com.ar/?lang=en
-   - Para cambiar una traducción, editá el texto a la derecha en el diccionario EN. */
-(function(){
-  "use strict";
-  var WA_EN_1 = "Hi Alejandro! I saw Luminus' offer for a landing page website for USD 300 and I'd like to know how it would work for my business.";
-  var WA_EN_2 = "Hi Alejandro! I saw Luminus' offer for a landing page with an image gallery for USD 400 and I'd like to know how it would work for my business.";
-
-  var EN = {
-    /* header y menú */
-    "Agencia IA": "AI Agency",
-    "Trabajos": "Our work",
-    "Precio": "Pricing",
-    "Cómo trabajamos": "How we work",
-    "Preguntas": "FAQ",
-    "Quiero mi página web": "I want my website",
-    /* portada */
-    "Diseño web profesional · Toda Argentina": "Professional web design · US & worldwide",
-    "Tu página web profesional,": "Your professional website,",
-    "lista en menos de 48 horas.": "ready in under 48 hours.",
-    "Hosting, dominio y diseño web acorde a tu marca.": "Hosting, domain and a web design that fits your brand.",
-    "Ver trabajos y precio": "See our work & pricing",
-    "Descubrí más": "Discover more",
-    /* formulario */
-    "Solicitá tu asesoramiento": "Request a consultation",
-    "Completá el formulario y te contactamos a la brevedad.": "Fill out the form and we'll get back to you shortly.",
-    "Tu nombre": "Your name",
-    "Tu email": "Your email",
-    "Tu teléfono": "Your phone",
-    "Servicio de interés": "Service you're interested in",
-    "Landing page ($150.000)": "Landing page (USD 300)",
-    "Página + Secciones ($250.000)": "Landing page + Image gallery (USD 400)",
-    "Revisión de CV + LinkedIn con IA": "AI résumé + LinkedIn review",
-    "Diseños de marketing con IA": "AI marketing designs",
-    "Agentes de IA": "AI agents",
-    "Otro": "Other",
-    "Mensaje": "Message",
-    "Contanos sobre tu proyecto": "Tell us about your project",
-    "Enviar consulta": "Send inquiry",
-    /* cinta */
-    "Lista en menos de 48 hs": "Ready in under 48 hours",
-    "Dominio y hosting incluidos": "Domain & hosting included",
-    "Diseño a medida": "Custom design",
-    "Cambios a tu gusto": "Revisions until you love it",
-    "Toda Argentina": "100% remote",
-    /* problema */
-    "El problema real": "The real problem",
-    "¿Tenés un emprendimiento y no estás posicionado online?": "Do you have a business but no real online presence?",
-    "Cada día, alguien busca lo que vos vendés y encuentra a otro en su lugar. Sin una página propia, tu negocio no tiene dónde mostrarse, y el cliente sigue de largo hacia la competencia. Tenemos una propuesta pensada para que eso deje de pasar.": "Every day, someone searches for what you sell and finds someone else instead. Without your own website, your business has nowhere to show up, and customers move on to the competition. We have an offer designed to stop that from happening.",
-    /* trabajos */
-    "Trabajos reales": "Real projects",
-    "Páginas que ya están online": "Websites that are already live",
-    "Entrá y miralas funcionando. Así puede quedar la tuya.": "Visit them and see them in action. Yours could look like this.",
-    "Compra y venta de objetos · Rosario": "Home goods resale store · Rosario, Argentina",
-    "Lavandería y tintorería · Rosario": "Laundry & dry cleaning · Rosario, Argentina",
-    "Tienda online · Envíos a todo el país": "Online store · Nationwide shipping",
-    /* precios */
-    "Nuestra propuesta": "Our offer",
-    "Páginas web para tu negocio o emprendimiento": "Websites for your business",
-    "Sitio web a medida": "Custom website",
-    "Ideal para negocios, emprendimientos y profesionales que quieren empezar a vender online.": "Ideal for businesses, entrepreneurs and professionals who want to start selling online.",
-    "Lista en menos de 48 horas": "Ready in under 48 hours",
-    "Cambios a tu gusto hasta que quede como la imaginás": "Revisions until it looks exactly how you imagined",
-    "Registro de dominio incluido": "Domain registration included",
-    "Hosting incluido": "Hosting included",
-    "Diseño a medida de tu marca": "Custom design for your brand",
-    "Adaptada a celulares y computadoras": "Optimized for mobile and desktop",
-    "Botón directo a tu WhatsApp": "Direct WhatsApp button",
-    "¿Vas a necesitar hacer cambios más adelante?": "Need changes down the road?",
-    "Ofrecemos un plan de mantenimiento mensual por $30.000 para actualizar precios, imágenes y contenido. Si preferís manejarlo vos, te entregamos el sitio listo para promocionar tu marca desde el primer día.": "We offer an optional monthly maintenance plan to update prices, images and content. If you'd rather manage it yourself, we hand over the site ready to promote your brand from day one.",
-    "+2 secciones": "+ Gallery",
-    "Página + Secciones": "Landing + Gallery",
-    "Para negocios que necesitan mostrar más: tu página principal más 2 secciones propias, cada una con su enlace en el menú.": "For businesses that need to show more: your landing page plus an image gallery to showcase your products or work.",
-    "Landing page + 2 secciones extra": "Landing page + image gallery",
-    "2 secciones extra con su propio enlace en el menú": "Image gallery to showcase your products or projects",
-    "(por ejemplo: Catálogo y Nosotros)": "(ideal for catalogs, portfolios or past work)",
-    "Quiero la página + secciones": "I want the landing + gallery",
-    /* proceso */
-    "Tu web online en 3 pasos": "Your website live in 3 steps",
-    "Nos contás de tu negocio": "Tell us about your business",
-    "Por WhatsApp, en una charla corta: qué vendés, a quién le vendés y cómo te imaginás tu página.": "A short chat on WhatsApp: what you sell, who you sell to and how you picture your website.",
-    "En menos de 48 hs ves tu web": "See your website in under 48 hours",
-    "Te mostramos el diseño funcionando, con tu logo, tus colores, tus textos y tus fotos.": "We show you the working design, with your logo, colors, copy and photos.",
-    "Ajustamos y publicamos": "We fine-tune and launch",
-    "Hacemos los cambios que quieras hasta que te encante y la dejamos online con tu dominio.": "We make all the changes you want until you love it, then put it live on your own domain.",
-    /* testimonios */
-    "Clientes reales": "Real clients",
-    "Emprendimientos que ya dieron el salto": "Businesses that already made the leap",
-    "Verónica · Vero Vende, Rosario": "Verónica · Vero Vende, Rosario, Argentina",
-    "Cristian · Clemente Lavandería, Rosario": "Cristian · Clemente Lavandería, Rosario, Argentina",
-    "Alejandro · Jedis del Sur": "Alejandro · Jedis del Sur, Argentina",
-    "\"¡Muchas gracias Luminus! La página quedó hermosa, tal cual la imaginábamos. Ahora nuestros clientes ven todo el catálogo desde el celular y nos escriben directo por WhatsApp.\"": "\"Thank you so much, Luminus! The website turned out beautiful, exactly how we pictured it. Now our customers browse the whole catalog from their phones and message us directly on WhatsApp.\"",
-    "\"Súper agradecido con el trabajo. La web quedó clara y profesional, y ahora los clientes nos encuentran en internet y nos consultan sin vueltas.\"": "\"Really grateful for the work. The website is clear and professional, and now customers find us online and reach out right away.\"",
-    "\"Tenía un negocio de importaciones pero me hacía falta una web. Vi la oferta, me pareció bastante accesible, y gracias a eso ya estoy vendiendo en todo el país.\"": "\"I had an import business but I needed a website. I saw the offer, it was really affordable, and thanks to that I'm now selling nationwide.\"",
-    "Quiero una web como estas": "I want a website like these",
-    /* preguntas */
-    "Preguntas frecuentes": "Frequently asked questions",
-    "Lo que nos preguntan antes de empezar": "What clients ask before getting started",
-    "¿Cuánto tarda en estar lista?": "How long does it take?",
-    "Menos de 48 horas desde que nos pasás la información de tu negocio (textos, fotos y logo). Si no tenés todo listo, te ayudamos a armarlo.": "Less than 48 hours from the moment you send us your business info (copy, photos and logo). If you don't have everything ready, we'll help you put it together.",
-    "¿Puedo pedir cambios?": "Can I request changes?",
-    "Sí. Antes de publicarla ajustamos el diseño a tu gusto, hasta que quede como la imaginás.": "Yes. Before launch we adjust the design to your liking until it looks exactly how you imagined.",
-    "¿Qué incluye el precio?": "What's included in the price?",
-    "Diseño a medida de tu marca, registro de dominio, hosting, versión adaptada a celulares y botón directo a tu WhatsApp.": "Custom design for your brand, domain registration, hosting, a mobile-friendly version and a direct WhatsApp button.",
-    "¿El dominio se paga todos los años?": "Do I have to pay for the domain every year?",
-    "Sí, el dominio se renueva una vez por año. El primer año ya está incluido en el precio de tu página; a partir del segundo año, la renovación queda a cargo del cliente.": "Yes, domains renew once a year. The first year is included in the price of your website; from the second year on, the renewal is paid by the client.",
-    "¿Cómo se paga?": "How much does it cost?",
-    "La landing page cuesta $150.000 y la página con 2 secciones extra, $250.000.": "The landing page is USD 300, and the landing page with an image gallery is USD 400.",
-    "¿Trabajan con negocios de otras provincias?": "Do you work with clients in the US?",
-    "Sí, trabajamos con emprendimientos de toda Argentina. Todo el proceso es online y por WhatsApp.": "Yes. We work with businesses in the United States and around the world. The whole process is online, via WhatsApp or email.",
-    "¿Y si después quiero actualizar la web?": "What if I want to update the site later?",
-    "Podés hacerlo vos, o sumar el plan de mantenimiento mensual de $30.000 y nos encargamos de actualizar precios, fotos y contenido.": "You can do it yourself, or add our optional monthly maintenance plan and we'll take care of updating prices, photos and content.",
-    /* contacto */
-    "Hablemos": "Let's talk",
-    "Ubicación": "Location",
-    "Rosario, Santa Fe": "Rosario, Argentina",
-    "Horario de atención": "Business hours",
-    "Lunes a viernes, 8:30 a 17:00 hs": "Monday to Friday, 8:30 AM – 5:00 PM (Argentina time, GMT-3)",
-    "Empecemos tu página web": "Let's build your website",
-    "Contanos de tu negocio y en menos de 48 horas tenés tu página web lista.": "Tell us about your business and your website will be ready in under 48 hours.",
-    /* pie */
-    "Luminus Agencia IA · Rosario, Santa Fe · Páginas web para emprendimientos de toda Argentina": "Luminus AI Agency · Rosario, Argentina · Websites for businesses in the US and worldwide",
-    "¿Querés conseguir más entrevistas? Conocé nuestro servicio de": "Want to land more interviews? Check out our",
-    "CVs y LinkedIn con IA": "AI-powered résumé & LinkedIn service",
-    "Quiero mi web": "Get my website",
-    /* atributos (alt, aria-label, placeholder) */
-    "Abrir menú": "Open menu",
-    "Anterior": "Previous",
-    "Siguiente": "Next",
-    "Seguinos en Instagram": "Follow us on Instagram",
-    "Luminus Agencia IA": "Luminus AI Agency",
-    "Página web de Vero Vende": "Vero Vende website",
-    "Página web de Clemente Lavandería": "Clemente Lavandería website",
-    "Página web de Jedis del Sur": "Jedis del Sur website"
-  };
-
-  var META_EN = {
-    title: "Luminus — Your professional website, ready in 48 hours | US & worldwide",
-    description: "Professional websites for small businesses in the US and worldwide. Ready in under 48 hours, with domain and hosting included. Landing page USD 300 or landing page + image gallery USD 400."
-  };
-
-  function norm(s){ return s.replace(/\s+/g, ' ').trim(); }
-
-  /* --- guardar el texto original en español una sola vez --- */
-  var textNodes = [];
-  var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
-    acceptNode: function(n){
-      var p = n.parentNode && n.parentNode.nodeName;
-      if (p === 'SCRIPT' || p === 'STYLE' || p === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
-      if (n.parentNode.closest && n.parentNode.closest('[data-en]')) return NodeFilter.FILTER_REJECT;
-      return EN.hasOwnProperty(norm(n.nodeValue)) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-    }
-  });
-  while (walker.nextNode()){
-    var n = walker.currentNode, v = n.nodeValue;
-    textNodes.push({ node: n, es: v, en: v.match(/^\s*/)[0] + EN[norm(v)] + v.match(/\s*$/)[0] });
-  }
-
-  var attrs = [];
-  ['placeholder', 'aria-label', 'alt'].forEach(function(a){
-    document.querySelectorAll('[' + a + ']').forEach(function(el){
-      var v = el.getAttribute(a);
-      if (EN.hasOwnProperty(norm(v))) attrs.push({ el: el, a: a, es: v, en: EN[norm(v)] });
-    });
-  });
-
-  var swaps = [];
-  document.querySelectorAll('[data-en]').forEach(function(el){ swaps.push({ el: el, es: el.innerHTML, en: el.getAttribute('data-en') }); });
-  var values = [];
-  document.querySelectorAll('[data-en-value]').forEach(function(el){ values.push({ el: el, es: el.value, en: el.getAttribute('data-en-value') }); });
-
-  var links = [];
-  document.querySelectorAll('a[href*="wa.me"]').forEach(function(a){
-    var href = a.getAttribute('href');
-    if (href.indexOf('text=') === -1) return;
-    var en = href.indexOf('%24250.000') !== -1 ? WA_EN_2 : WA_EN_1;
-    links.push({ el: a, es: href, en: 'https://wa.me/5493416514065?text=' + encodeURIComponent(en) });
-  });
-
-  var metaDesc = document.querySelector('meta[name="description"]');
-  var META_ES = { title: document.title, description: metaDesc ? metaDesc.getAttribute('content') : '' };
-
-  function apply(lang){
-    var en = lang === 'en';
-    document.documentElement.lang = en ? 'en' : 'es';
-    textNodes.forEach(function(t){ t.node.nodeValue = en ? t.en : t.es; });
-    attrs.forEach(function(t){ t.el.setAttribute(t.a, en ? t.en : t.es); });
-    swaps.forEach(function(t){ t.el.innerHTML = en ? t.en : t.es; });
-    values.forEach(function(t){ t.el.value = en ? t.en : t.es; });
-    links.forEach(function(t){ t.el.setAttribute('href', en ? t.en : t.es); });
-    document.title = en ? META_EN.title : META_ES.title;
-    if (metaDesc) metaDesc.setAttribute('content', en ? META_EN.description : META_ES.description);
-    document.querySelectorAll('.lang-switch button').forEach(function(b){
-      var on = b.getAttribute('data-lang') === lang;
-      b.classList.toggle('active', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    try{ localStorage.setItem('luminusLang', lang); }catch(e){}
-  }
-
-  document.querySelectorAll('.lang-switch button').forEach(function(b){
-    b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); });
-  });
-
-  /* idioma inicial: ?lang=en en el link > elección guardada > español */
-  var start = 'es';
-  try{
-    var q = new URLSearchParams(location.search).get('lang');
-    if (q === 'en' || q === 'es') start = q;
-    else if (localStorage.getItem('luminusLang') === 'en') start = 'en';
-  }catch(e){}
-  if (start === 'en') apply('en');
-})();
-
-</script>
-
 </body>
 </html>
